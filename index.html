@@ -1,0 +1,5266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ROBLOX</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#111214;color:#fff}
+body{overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ================= LOGIN ================= */
+
+#loginPage{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 15%,#25282e 0,#0b0c0e 58%,#000 100%);
+}
+.loginBackdrop{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 45%,#ffffff10,transparent 35%),
+ linear-gradient(135deg,#050505,#15161a 48%,#020203);
+}
+.loginBackdrop:before{
+ content:"";
+ position:absolute;
+ inset:-20%;
+ background:
+ linear-gradient(120deg,transparent 46%,#ffffff08 47%,transparent 48%),
+ linear-gradient(35deg,transparent 44%,#ffffff06 45%,transparent 46%);
+ transform:rotate(-8deg);
+}
+.loginCard{
+ position:absolute;
+ width:245px;
+ height:145px;
+ border-radius:18px;
+ border:1px solid #ffffff18;
+ background:linear-gradient(145deg,#31353d,#111318);
+ box-shadow:0 25px 60px #0009, inset 0 1px #ffffff18;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ font-size:42px;
+ color:#fff;
+ opacity:.9;
+ transform:rotate(-9deg);
+}
+.loginCard b{font-size:17px;text-shadow:0 2px 8px #000}
+.lc1{left:-30px;top:80px;transform:rotate(-14deg)}
+.lc2{left:18%;top:-28px;transform:rotate(8deg)}
+.lc3{right:7%;top:55px;transform:rotate(13deg)}
+.lc4{right:-55px;top:310px;transform:rotate(-8deg)}
+.lc5{left:-50px;top:420px;transform:rotate(11deg)}
+.lc6{left:18%;bottom:-45px;transform:rotate(-7deg)}
+.lc7{right:27%;bottom:-35px;transform:rotate(10deg)}
+.lc8{right:-25px;bottom:65px;transform:rotate(-14deg)}
+.loginGlassEmoji{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ font-size:130px;
+ filter:drop-shadow(0 15px 40px #000);
+ opacity:.22;
+}
+
+
+.loginBox{
+ width:440px;
+ max-width:94%;
+ background:#292b31f2;
+ border:1px solid #555861;
+ border-radius:4px;
+ padding:30px 28px;
+ box-shadow:0 25px 90px #000,0 0 0 1px #0008;
+ position:relative;
+ z-index:2;
+ backdrop-filter:blur(10px);
+}
+.loginBox h2{font-size:24px}
+
+
+.logo{
+ text-align:center;
+ font-size:37px;
+ font-weight:900;
+ letter-spacing:3px;
+ margin-bottom:25px;
+}
+
+.logo span{
+ font-size:12px;
+ background:#fff;
+ color:#111;
+ padding:3px 6px;
+ border-radius:4px;
+}
+
+.loginBox h2{text-align:center;margin-bottom:18px}
+
+.loginBox input,
+.loginBox select{
+ width:100%;
+ padding:13px;
+ background:#151619;
+ border:1px solid #555;
+ color:#fff;
+ border-radius:6px;
+ margin:6px 0;
+ outline:none;
+}
+
+.primary,.secondary{
+ width:100%;
+ padding:13px;
+ border-radius:7px;
+ font-weight:bold;
+ margin-top:9px;
+}
+
+.primary{border:0;background:#fff;color:#111}
+.secondary{border:1px solid #555;background:#191a1d;color:#fff}
+
+.loginLinks{
+ display:flex;
+ justify-content:space-between;
+ margin-top:15px;
+ color:#aaa;
+ font-size:13px;
+}
+
+.loginLinks span{cursor:pointer}
+.loginLinks span:hover{color:#fff}
+
+.genderTitle{
+ margin-top:13px;
+ margin-bottom:4px;
+ color:#aaa;
+ font-size:12px;
+}
+
+.genderBox{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.genderOption{
+ background:#151619;
+ border:1px solid #444;
+ border-radius:7px;
+ padding:11px;
+ text-align:center;
+ cursor:pointer;
+}
+
+.genderOption.selected{
+ border-color:#fff;
+ background:#303136;
+}
+
+.captchaBox{
+ margin-top:12px;
+ padding:12px;
+ background:#151619;
+ border:1px solid #444;
+ border-radius:8px;
+}
+
+.captchaHead{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:13px;
+}
+
+.captchaCheck{
+ width:22px;
+ height:22px;
+ border:2px solid #777;
+ border-radius:4px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+}
+
+.captchaCheck.checked{
+ background:#fff;
+ color:#111;
+ border-color:#fff;
+}
+
+.captchaText{
+ color:#aaa;
+ font-size:10px;
+ margin-top:7px;
+ line-height:1.4;
+}
+
+/* ================= APP ================= */
+
+#app{display:none}
+
+.sidebar{
+ position:fixed;
+ left:0;
+ top:0;
+ bottom:0;
+ width:76px;
+ background:#151619;
+ border-right:1px solid #292a2d;
+ z-index:50;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding-top:12px;
+}
+
+.sideLogo{
+ font-size:11px;
+ font-weight:900;
+ margin-bottom:22px;
+}
+
+.sideBtn{
+ width:64px;
+ min-height:65px;
+ background:none;
+ border:0;
+ color:#aaa;
+ border-radius:8px;
+ margin:2px 0;
+ font-size:11px;
+}
+
+.sideBtn div{
+ font-size:22px;
+ margin-bottom:4px;
+}
+
+.sideBtn:hover,
+.sideBtn.active{
+ background:#292a2e;
+ color:#fff;
+}
+
+.main{
+ margin-left:76px;
+ min-height:100vh;
+ padding:0 26px 50px;
+}
+
+.topbar{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.search{
+ width:min(560px,55vw);
+ background:#242529;
+ border:1px solid #303136;
+ border-radius:8px;
+ padding:12px 18px;
+ color:white;
+ outline:none;
+}
+
+.topRight{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.robuxBtn{
+ border:1px solid #393a3e;
+ background:#242529;
+ color:white;
+ border-radius:8px;
+ padding:9px 15px;
+ font-weight:bold;
+}
+
+.profileTop{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ cursor:pointer;
+}
+
+.profileCircle{
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ background:#333;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.miniHead{
+ width:20px;
+ height:20px;
+ background:#e2a679;
+ border-radius:50%;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.sectionTitle{
+ font-size:20px;
+ font-weight:bold;
+ margin:18px 0 5px;
+}
+
+.sub{
+ color:#999;
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+/* ================= GAMES ================= */
+
+.gameGrid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:15px;
+}
+
+.gameRows{
+ display:flex;
+ gap:12px;
+ overflow:auto;
+ padding-bottom:8px;
+}
+
+.gameRows .gameCard{min-width:210px}
+
+.gameCard{
+ background:#1d1e21;
+ border-radius:9px;
+ overflow:hidden;
+ border:1px solid #292a2e;
+ cursor:pointer;
+ transition:.15s;
+}
+
+.gameCard:hover{
+ transform:translateY(-3px);
+ border-color:#555;
+}
+
+.gameImage{
+ height:115px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:38px;
+}
+
+.gameInfo{padding:11px}
+
+.gameName{
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.gameMeta,.rating{
+ color:#aaa;
+ font-size:12px;
+ margin-top:6px;
+}
+
+/* ================= AVATAR ================= */
+
+.avatarLayout{
+ display:grid;
+ grid-template-columns:1fr 440px;
+ gap:25px;
+}
+
+.avatarPreview{
+ min-height:680px;
+ background:linear-gradient(145deg,#222329,#111214);
+ border-radius:14px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.avatarStage{
+ width:330px;
+ height:530px;
+ perspective:1000px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.avatar3d{
+ width:190px;
+ height:400px;
+ position:relative;
+ transform-style:preserve-3d;
+ transform:rotateY(-15deg);
+}
+
+.aHead{
+ position:absolute;
+ width:105px;
+ height:105px;
+ left:42px;
+ top:15px;
+ background:#e7a777;
+ border-radius:12px;
+ box-shadow:inset -10px -8px 0 #c9825e;
+ z-index:5;
+}
+
+.aHair{
+ position:absolute;
+ width:120px;
+ height:55px;
+ left:32px;
+ top:3px;
+ background:#181818;
+ border-radius:60px 60px 20px 20px;
+ z-index:8;
+}
+
+.aEye{
+ position:absolute;
+ width:13px;
+ height:17px;
+ background:#111;
+ border-radius:50%;
+ top:45px;
+}
+
+.eye1{left:25px}
+.eye2{right:25px}
+
+.aBody{
+ position:absolute;
+ width:130px;
+ height:145px;
+ left:30px;
+ top:120px;
+ background:#222;
+ border-radius:12px;
+ z-index:3;
+}
+
+.aArm{
+ position:absolute;
+ width:42px;
+ height:135px;
+ top:125px;
+ background:#e7a777;
+ border-radius:10px;
+ z-index:2;
+}
+
+.aArm.left{left:-17px}
+.aArm.right{right:-17px}
+
+.aLeg{
+ position:absolute;
+ width:57px;
+ height:125px;
+ top:255px;
+ background:#222;
+ border-radius:9px;
+ z-index:1;
+}
+
+.aLeg.left{left:32px}
+.aLeg.right{right:32px}
+
+.aShoe{
+ position:absolute;
+ width:64px;
+ height:32px;
+ background:#111;
+ border-radius:8px;
+ top:365px;
+ z-index:2;
+}
+
+.aShoe.left{left:27px}
+.aShoe.right{right:27px}
+
+.wearable{
+ position:absolute;
+ pointer-events:none;
+ display:none;
+}
+
+.wearable.show{display:block}
+
+.wShirt{
+ width:142px;
+ height:155px;
+ left:24px;
+ top:113px;
+ border-radius:14px;
+ z-index:7;
+}
+
+.wHoodie{
+ width:153px;
+ height:165px;
+ left:18px;
+ top:108px;
+ border:12px solid #d22;
+ border-radius:25px;
+ z-index:8;
+}
+
+.wHat{
+ width:125px;
+ height:48px;
+ left:32px;
+ top:-2px;
+ border-radius:65px 65px 10px 10px;
+ z-index:12;
+}
+
+.wCrown{
+ width:120px;
+ height:65px;
+ left:35px;
+ top:-27px;
+ z-index:13;
+ font-size:57px;
+ text-align:center;
+}
+
+.wGlasses{
+ width:100px;
+ height:35px;
+ left:45px;
+ top:52px;
+ z-index:15;
+}
+
+.wGlasses:before,
+.wGlasses:after{
+ content:"";
+ position:absolute;
+ width:36px;
+ height:25px;
+ border:4px solid #111;
+ border-radius:7px;
+}
+
+.wGlasses:before{left:0}
+.wGlasses:after{right:0}
+
+.wGlasses i{
+ position:absolute;
+ left:35px;
+ top:9px;
+ width:30px;
+ height:4px;
+ background:#111;
+}
+
+.wEars{
+ width:120px;
+ height:60px;
+ left:32px;
+ top:0;
+ z-index:6;
+}
+
+.wEars:before,
+.wEars:after{
+ content:"";
+ position:absolute;
+ width:38px;
+ height:38px;
+ background:#e66;
+ transform:rotate(45deg);
+ top:-8px;
+ border-radius:8px;
+}
+
+.wEars:before{left:3px}
+.wEars:after{right:3px}
+
+.wWings{
+ width:230px;
+ height:150px;
+ left:-20px;
+ top:130px;
+ z-index:0;
+}
+
+.wWings:before,
+.wWings:after{
+ content:"🪽";
+ position:absolute;
+ font-size:90px;
+}
+
+.wWings:before{left:-15px}
+.wWings:after{right:-15px}
+
+.wSword{
+ right:-48px;
+ top:125px;
+ z-index:10;
+ font-size:75px;
+ transform:rotate(25deg);
+}
+
+.wFire{
+ left:-35px;
+ top:95px;
+ font-size:75px;
+ z-index:20;
+}
+
+.wIce{
+ left:-30px;
+ top:95px;
+ font-size:75px;
+ z-index:20;
+}
+
+.wLightning{
+ right:-55px;
+ top:80px;
+ font-size:80px;
+ z-index:20;
+}
+
+.wHeadphones{
+ width:135px;
+ height:130px;
+ left:25px;
+ top:5px;
+ border:9px solid #9a36d6;
+ border-bottom:0;
+ border-radius:70px 70px 0 0;
+ z-index:14;
+}
+
+.wHeadphones:before,
+.wHeadphones:after{
+ content:"";
+ position:absolute;
+ width:25px;
+ height:50px;
+ background:#9a36d6;
+ top:65px;
+ border-radius:8px;
+}
+
+.wHeadphones:before{left:-15px}
+.wHeadphones:after{right:-15px}
+
+.wBackpack{
+ width:55px;
+ height:90px;
+ right:-35px;
+ top:145px;
+ border-radius:12px;
+ z-index:5;
+}
+
+.wMask{
+ width:80px;
+ height:32px;
+ left:54px;
+ top:77px;
+ border-radius:5px;
+ z-index:16;
+}
+
+.itemPanel{
+ background:#1b1c1f;
+ border-radius:12px;
+ padding:20px;
+ max-height:680px;
+ overflow:auto;
+}
+
+.itemGrid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+
+.item{
+ background:#25262a;
+ border:1px solid #333;
+ border-radius:8px;
+ padding:8px;
+ text-align:center;
+}
+
+.itemVisual{
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:38px;
+}
+
+.item button{
+ width:100%;
+ background:#fff;
+ color:#111;
+ border:0;
+ padding:7px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.item button.equipped{
+ background:#555;
+ color:white;
+}
+
+.customizeBox{
+ margin-top:18px;
+ background:#191a1d;
+ border:1px solid #333;
+ border-radius:10px;
+ padding:15px;
+}
+
+.ownedGrid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+ margin-top:10px;
+}
+
+.ownedItem{
+ background:#25262a;
+ padding:10px;
+ border-radius:7px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+
+/* ================= MORE ================= */
+
+.moreGrid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+ gap:15px;
+ max-width:1000px;
+}
+
+.moreCard{
+ background:#202125;
+ border:1px solid #303136;
+ border-radius:10px;
+ min-height:145px;
+ padding:20px;
+ cursor:pointer;
+ transition:.15s;
+}
+
+.moreCard:hover{
+ background:#2a2b2f;
+ transform:translateY(-2px);
+}
+
+.moreIcon{
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.moreCard b{
+ display:block;
+ margin-bottom:7px;
+}
+
+.moreCard small{color:#999}
+
+
+/* ================= ROBLOX-LIKE GAME DETAIL ================= */
+.gameDetailExtra{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:18px}
+.gameDetailSection{background:#18191b;border:1px solid #303136;border-radius:10px;padding:16px}
+.gameDetailSection h3{font-size:16px;margin-bottom:12px}
+.storeGrid,.badgeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.storeItem,.badgeItem{background:#24262a;border:1px solid #34363b;border-radius:8px;padding:10px;display:flex;align-items:center;gap:10px}
+.storeIcon,.badgeIcon{width:42px;height:42px;border-radius:8px;background:#303238;display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.storeItem b,.badgeItem b{font-size:12px;display:block}
+.storeItem small,.badgeItem small{display:block;color:#999;margin-top:3px;font-size:10px}
+.itemBuy{margin-left:auto;border:0;background:#fff;color:#111;border-radius:6px;padding:6px 8px;font-size:10px;font-weight:bold}
+.itemBuy.owned{background:#444;color:#fff}
+.gameActionRow{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.gameActionRow button{border-radius:7px;padding:11px 15px;border:1px solid #444;background:#292a2e;color:#fff;font-weight:bold}
+.gameActionRow .playMain{background:#fff;color:#111;border-color:#fff}
+.serverList{display:grid;gap:8px}
+.serverRow{display:flex;justify-content:space-between;align-items:center;background:#24262a;padding:10px;border-radius:7px;font-size:12px}
+.serverRow button{border:1px solid #555;background:#303136;color:#fff;border-radius:6px;padding:6px 9px;font-size:10px}
+.gameVerified{display:inline-flex;align-items:center;gap:5px;color:#70a7ff;font-size:11px;margin-left:7px}
+.gameCreator{color:#aaa;font-size:12px;margin-top:7px}
+@media(max-width:800px){.gameDetailExtra{grid-template-columns:1fr}.storeGrid,.badgeGrid{grid-template-columns:1fr}}
+
+/* ================= NORMAL MODALS ================= */
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000c;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:1000;
+}
+
+.modal.show{display:flex}
+
+.modalBox{
+ width:680px;
+ max-width:94%;
+ max-height:90vh;
+ overflow:auto;
+ background:#232427;
+ border-radius:12px;
+ padding:25px;
+ box-shadow:0 20px 80px #000;
+}
+
+.close{
+ float:right;
+ background:none;
+ border:0;
+ color:#aaa;
+ font-size:26px;
+}
+
+.detailImage{
+ height:240px;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:90px;
+ margin-bottom:17px;
+}
+
+.detailStats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:15px 0;
+}
+
+.stat{
+ background:#18191b;
+ padding:12px;
+ border-radius:7px;
+ text-align:center;
+}
+
+.stat small{
+ display:block;
+ color:#999;
+ margin-bottom:4px;
+}
+
+.detailBox{
+ background:#18191b;
+ border:1px solid #303136;
+ border-radius:9px;
+ padding:15px;
+ margin-top:10px;
+}
+
+.badges{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:12px;
+}
+
+.badge{
+ background:#303136;
+ padding:7px 10px;
+ border-radius:6px;
+ font-size:12px;
+}
+
+.description{
+ color:#bbb;
+ line-height:1.6;
+}
+
+.friendItem{
+ background:#25262a;
+ padding:11px;
+ border-radius:7px;
+ margin-top:7px;
+ display:flex;
+ justify-content:space-between;
+}
+
+/* =========================================================
+   YENİ: ARKADAŞ SAĞ PANELİ
+   ========================================================= */
+
+.friendSideOverlay{
+ position:fixed;
+ inset:0;
+ background:#0008;
+ opacity:0;
+ pointer-events:none;
+ transition:.2s;
+ z-index:1500;
+}
+
+.friendSideOverlay.show{
+ opacity:1;
+ pointer-events:auto;
+}
+
+.friendSidePanel{
+ position:fixed;
+ top:0;
+ right:-470px;
+ width:450px;
+ max-width:94vw;
+ height:100vh;
+ background:#1c1d20;
+ border-left:1px solid #393a3e;
+ z-index:1501;
+ box-shadow:-20px 0 70px #000;
+ transition:.25s ease;
+ overflow-y:auto;
+}
+
+.friendSidePanel.show{
+ right:0;
+}
+
+.friendSideHeader{
+ position:sticky;
+ top:0;
+ z-index:3;
+ background:#1c1d20ee;
+ backdrop-filter:blur(10px);
+ border-bottom:1px solid #333;
+ padding:17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.friendSideHeader h2{
+ font-size:18px;
+}
+
+.friendSideClose{
+ border:0;
+ background:#303136;
+ color:white;
+ width:35px;
+ height:35px;
+ border-radius:8px;
+ font-size:23px;
+}
+
+.friendCover{
+ height:150px;
+ margin:-1px -20px 18px;
+ background:
+ radial-gradient(circle at 30% 25%,#6e7cff66,transparent 25%),
+ linear-gradient(135deg,#3a3f58,#16181c 60%,#242932);
+ position:relative;
+ overflow:hidden;
+}
+.friendCover:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 35%,#111d);
+}
+.friendProfile{
+ padding:25px 20px 20px;
+ text-align:center;
+ background:linear-gradient(#282a2f,#1c1d20);
+}
+.friendStats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-top:14px;
+}
+.friendStat{
+ background:#24262a;
+ border:1px solid #34363b;
+ border-radius:8px;
+ padding:10px 6px;
+}
+.friendStat b{display:block;font-size:15px}
+.friendStat span{display:block;color:#888;font-size:10px;margin-top:3px}
+.friendMiniFriends{
+ display:flex;
+ gap:8px;
+ overflow:auto;
+ padding-bottom:4px;
+}
+.friendMini{
+ min-width:58px;
+ text-align:center;
+ color:#aaa;
+ font-size:9px;
+}
+.friendMiniAvatar{
+ width:45px;height:45px;border-radius:50%;
+ background:#303136;
+ display:flex;align-items:center;justify-content:center;
+ font-size:23px;margin:auto auto 4px;
+}
+
+
+.friendBigAvatar{
+ width:105px;
+ height:105px;
+ margin:0 auto 14px;
+ border-radius:50%;
+ background:#303136;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55px;
+ border:4px solid #444;
+}
+
+.friendStatus{
+ font-size:12px;
+ margin-top:7px;
+}
+
+.friendPlaying{
+ margin:15px 0;
+ background:#26282c;
+ border:1px solid #383a3e;
+ border-radius:10px;
+ padding:15px;
+ text-align:left;
+}
+
+.friendPlayingTitle{
+ color:#999;
+ font-size:11px;
+ margin-bottom:7px;
+}
+
+.friendPlayingGame{
+ font-weight:bold;
+ font-size:16px;
+}
+
+.friendPlayingButton{
+ margin-top:10px;
+ width:100%;
+ padding:9px;
+ border:0;
+ border-radius:6px;
+ background:#fff;
+ color:#111;
+ font-weight:bold;
+}
+
+.friendSideSection{
+ padding:15px 20px;
+}
+
+.friendSideSection h3{
+ font-size:14px;
+ margin-bottom:10px;
+}
+
+.clothesGrid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+}
+
+.clothing{
+ background:#25272b;
+ border:1px solid #34363b;
+ border-radius:8px;
+ padding:12px;
+ display:flex;
+ gap:9px;
+ align-items:center;
+}
+
+.clothingIcon{
+ font-size:25px;
+}
+
+.friendAction{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:15px;
+}
+
+.friendAction button{
+ padding:11px;
+ border-radius:7px;
+ border:1px solid #444;
+ background:#303136;
+ color:#fff;
+ font-weight:bold;
+}
+
+.friendAction button:first-child{
+ background:#fff;
+ color:#111;
+}
+
+/* =========================================================
+   YENİ: TAM EKRAN OYUN
+   ========================================================= */
+
+.fullGame{
+ position:fixed;
+ inset:0;
+ background:#0d0e10;
+ z-index:2000;
+ display:none;
+ flex-direction:column;
+}
+
+.fullGame.show{
+ display:flex;
+}
+
+.fullGameTop{
+ height:68px;
+ flex-shrink:0;
+ background:#18191c;
+ border-bottom:1px solid #303136;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 18px;
+ gap:15px;
+}
+
+.fullGameTitle{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:0;
+}
+
+.fullGameIcon{
+ width:48px;
+ height:48px;
+ border-radius:8px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:25px;
+ flex-shrink:0;
+}
+
+.fullGameTitleText{
+ min-width:0;
+}
+
+.fullGameTitleText b{
+ display:block;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.fullGameTitleText span{
+ color:#888;
+ font-size:11px;
+}
+
+.fullGameClose{
+ border:0;
+ background:#303136;
+ color:white;
+ width:40px;
+ height:40px;
+ border-radius:8px;
+ font-size:23px;
+}
+
+.fullGameBody{
+ flex:1;
+ overflow:auto;
+ padding:20px;
+}
+
+.fullGameHero{
+ min-height:270px;
+ border-radius:14px;
+ display:flex;
+ align-items:flex-end;
+ padding:25px;
+ position:relative;
+ overflow:hidden;
+}
+
+.fullGameHero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 25%,#000c);
+}
+
+.fullGameHeroContent{
+ position:relative;
+ z-index:2;
+}
+
+.fullGameHeroContent h1{
+ font-size:32px;
+ margin-bottom:7px;
+}
+
+.fullGameHeroContent p{
+ color:#ccc;
+}
+
+.gameInfoBar{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+
+.gameInfoBox{
+ background:#191a1d;
+ border:1px solid #2d2f33;
+ border-radius:9px;
+ padding:15px;
+ text-align:center;
+}
+
+.gameInfoBox small{
+ display:block;
+ color:#777;
+ font-size:10px;
+ margin-bottom:7px;
+}
+
+.gameInfoBox b{
+ font-size:16px;
+}
+
+.fullGameColumns{
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ gap:15px;
+}
+
+.fullGameCard{
+ background:#191a1d;
+ border:1px solid #2d2f33;
+ border-radius:10px;
+ padding:17px;
+}
+
+.fullGameCard h3{
+ margin-bottom:10px;
+}
+
+.playArea{
+ min-height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ gap:12px;
+ background:
+ radial-gradient(circle at center,#25272d,#111214 65%);
+ border-radius:10px;
+}
+
+.playButton{
+ border:0;
+ background:#fff;
+ color:#111;
+ padding:14px 50px;
+ border-radius:8px;
+ font-size:17px;
+ font-weight:900;
+}
+
+.playButton:hover{
+ background:#ddd;
+}
+
+.gameLocked{
+ color:#888;
+ font-size:12px;
+}
+
+/* ================= ROBUX ================= */
+.robuxFeatured{
+ margin:18px 0;
+ padding:18px;
+ min-height:150px;
+ border-radius:12px;
+ border:1px solid #ddd;
+ background:linear-gradient(135deg,#f4f5f7,#e6e8ed);
+ color:#222;
+ position:relative;
+ overflow:hidden;
+}
+.robuxFeatured h2{font-size:18px;margin-top:14px}
+.robuxFeatured p{color:#777;margin-top:5px;font-size:12px}
+.limitedPill{
+ display:inline-block;
+ background:#202329;
+ color:#fff;
+ border-radius:12px;
+ padding:4px 8px;
+ font-size:9px;
+ font-weight:bold;
+}
+.featuredCrown{
+ position:absolute;
+ right:45px;
+ top:22px;
+ font-size:75px;
+ color:#d5aa21;
+ filter:drop-shadow(0 8px 15px #777);
+}
+.featuredPrice{
+ position:absolute;
+ left:18px;
+ bottom:14px;
+ font-size:18px;
+ font-weight:900;
+}
+.robuxFaq{margin-top:18px}
+.robuxFaq div{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px 15px;margin-top:7px;
+ border:1px solid #333;border-radius:8px;
+ background:#202126;color:#ddd;font-size:12px;
+}
+.robuxFaq span{color:#888;font-size:18px}
+
+
+.robuxModal{
+ padding:0!important;
+ overflow:hidden!important;
+ background:#18191c!important;
+}
+
+.robuxHeader{
+ padding:25px 28px 18px;
+ border-bottom:1px solid #303136;
+ background:#1e1f22;
+}
+
+.robuxTitle{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:24px;
+ font-weight:800;
+}
+
+.robuxIcon,
+.rbxCoin{
+ width:34px;
+ height:34px;
+ background:#26a8df;
+ clip-path:polygon(50% 0,100% 25%,88% 78%,50% 100%,12% 78%,0 25%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ font-weight:900;
+}
+
+.robuxBalance{
+ margin-top:16px;
+ background:#151619;
+ border-radius:8px;
+ padding:13px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.robuxBalance b{font-size:20px}
+
+.packages{padding:22px 28px}
+
+.package{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#24262a;
+ border:1px solid #36383c;
+ border-radius:9px;
+ padding:16px;
+ margin-bottom:10px;
+}
+
+.packageLeft{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.packageAmount{
+ font-size:17px;
+ font-weight:bold;
+}
+
+.packagePrice{
+ color:#aaa;
+ font-size:12px;
+ margin-top:4px;
+}
+
+.buyRbx{
+ background:#fff;
+ color:#111;
+ border:0;
+ border-radius:6px;
+ padding:10px 20px;
+ font-weight:bold;
+}
+
+.robuxNote{
+ padding:0 28px 24px;
+ color:#777;
+ font-size:11px;
+ text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:800px){
+
+ .sidebar{width:60px}
+ .main{
+  margin-left:60px;
+  padding:0 12px 50px;
+ }
+
+ .sideBtn{width:55px}
+ .sideLogo{font-size:9px}
+ .search{width:45vw}
+
+ .avatarLayout{
+  grid-template-columns:1fr;
+ }
+
+ .avatarPreview{
+  min-height:500px;
+ }
+
+ .friendSidePanel{
+  width:100%;
+  max-width:100%;
+ }
+
+ .gameInfoBar{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .fullGameColumns{
+  grid-template-columns:1fr;
+ }
+
+ .fullGameHeroContent h1{
+  font-size:24px;
+ }
+
+ .fullGameTop{
+  height:60px;
+ }
+
+}
+</style>
+<style id="search-screen-style">
+#searchGoBtn{margin-left:6px;height:38px;padding:0 16px;border:0;border-radius:9px;background:#e7e7e7;color:#111;font-weight:800;cursor:pointer}
+#searchScreen{display:none;position:fixed;inset:0;z-index:99999;background:#111;color:#fff;overflow:auto}
+#searchScreen.show{display:block}
+.searchScreenTop{height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#1b1b1b;border-bottom:1px solid #333;position:sticky;top:0;z-index:2}
+.searchScreenTop button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+#searchScreenInput{flex:1;height:42px;border:0;border-radius:9px;padding:0 14px;font-size:15px;outline:none}
+#searchScreenResults{padding:20px}
+</style>
+
+<style id="new-feature-style">
+.featureScreen{display:none;position:fixed;inset:0;z-index:100000;background:#101114;color:#fff;overflow:auto}
+.featureScreen.show{display:block}
+.featureTop{height:64px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#191a1e;border-bottom:1px solid #303238;position:sticky;top:0;z-index:5}
+.featureTop button{border:0;border-radius:9px;padding:10px 15px;font-weight:800;cursor:pointer}
+.featureTitle{font-size:20px;font-weight:900;flex:1}
+.featureBody{padding:20px;max-width:1100px;margin:auto}
+.featureTabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px;padding-bottom:5px}
+.featureTab{white-space:nowrap;border:1px solid #3b3d44;background:#1c1e23;color:#fff;padding:10px 14px;border-radius:9px;cursor:pointer}
+.featureTab.active{background:#fff;color:#111}
+.itemGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.itemCard{background:#1b1d22;border:1px solid #34363d;border-radius:12px;padding:12px;cursor:pointer;transition:.15s}
+.itemCard:hover{transform:translateY(-2px);border-color:#888}
+.itemIcon{height:90px;display:flex;align-items:center;justify-content:center;font-size:48px;background:#24262c;border-radius:9px;margin-bottom:9px}
+.itemName{font-weight:800;font-size:13px}
+.itemMeta{font-size:11px;color:#999;margin-top:4px}
+.equipped{outline:2px solid #fff}
+.inventoryFilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.inventoryFilters button{background:#202228;color:#fff;border:1px solid #383a42;border-radius:8px;padding:9px 12px;cursor:pointer}
+.avatarLayout{display:grid;grid-template-columns:330px 1fr;gap:20px}
+.avatarPreview{background:#1b1d22;border:1px solid #383a42;border-radius:16px;min-height:460px;display:flex;align-items:center;justify-content:center;position:sticky;top:84px}
+.avatarCharacter{text-align:center}
+.avatarHead{font-size:105px}
+.avatarBody{font-size:100px;margin-top:-10px}
+.avatarEquip{margin-top:12px;color:#aaa;font-size:12px}
+.photoStage{height:calc(100vh - 64px);min-height:500px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photoCharacter{text-align:center;font-size:100px}
+.photoControls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.photoControls button{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}
+.photoBadge{position:absolute;top:20px;right:20px;background:#000b;padding:10px 13px;border-radius:10px;font-size:12px}
+@media(max-width:750px){.avatarLayout{grid-template-columns:1fr}.avatarPreview{position:relative;top:0;min-height:300px}}
+</style>
+
+
+<style id="roblox-like-upgrade-style">
+/* Roblox-like demo upgrade: home discovery, notifications, friends, messages, favorites, marketplace filters */
+.homeHero{background:linear-gradient(135deg,#25272d,#15161a);border:1px solid #373941;border-radius:18px;padding:22px;margin-bottom:22px;position:relative;overflow:hidden}
+.homeHero:after{content:"✦";position:absolute;right:30px;top:-20px;font-size:150px;color:#ffffff10;transform:rotate(20deg)}
+.homeHero h1{margin:0 0 6px;font-size:28px}.homeHero p{color:#aaa;margin:0}
+.discoverySection{margin:26px 0}.discoveryHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.discoveryHead h2{font-size:19px;margin:0}.discoveryHead button{background:none;border:0;color:#aaa;cursor:pointer}
+.horizontalRow{display:flex;gap:13px;overflow-x:auto;padding-bottom:8px}.horizontalRow::-webkit-scrollbar{height:6px}.horizontalRow::-webkit-scrollbar-thumb{background:#444;border-radius:8px}
+.miniGame{min-width:190px;background:#1c1e23;border:1px solid #33363e;border-radius:13px;overflow:hidden;cursor:pointer}.miniGame:hover{transform:translateY(-2px);transition:.15s}.miniThumb{height:105px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#30333a,#202228)}.miniGameBody{padding:10px}.miniGameBody b{display:block}.miniGameBody small{display:block;color:#999;margin-top:4px}.gameActions{display:flex;gap:6px;margin-top:8px}.gameActions button{border:0;border-radius:7px;padding:6px 8px;cursor:pointer;font-weight:700}
+.personCard{min-width:150px;background:#1c1e23;border:1px solid #33363e;border-radius:13px;padding:12px;text-align:center}.personAvatar{font-size:48px}.personCard b{display:block;margin-top:6px}.onlineDot{font-size:11px;color:#63d36f;margin-top:4px}.offlineDot{font-size:11px;color:#888;margin-top:4px}.personCard button{margin-top:8px;width:100%;border:0;border-radius:8px;padding:8px;cursor:pointer}
+.notificationPanel,.messagePanel{position:fixed;top:62px;right:14px;width:350px;max-width:calc(100vw - 28px);background:#1b1d22;border:1px solid #3a3d45;border-radius:14px;box-shadow:0 20px 60px #000b;z-index:100050;display:none;overflow:hidden}.notificationPanel.show,.messagePanel.show{display:block}.panelTitle{padding:14px 16px;font-weight:900;border-bottom:1px solid #333}.notice{padding:12px 16px;border-bottom:1px solid #2c2e34;color:#ddd}.notice small{display:block;color:#888;margin-top:3px}
+.gameDetail{position:fixed;inset:0;background:#0f1013;color:#fff;z-index:100040;display:none;overflow:auto}.gameDetail.show{display:block}.gameDetailHero{min-height:330px;background:linear-gradient(135deg,#353943,#15161a);display:flex;align-items:end;padding:30px}.gameDetailBox{max-width:1100px;margin:auto;padding:22px}.gameDetail h1{font-size:36px;margin:0 0 8px}.detailStats{display:flex;gap:18px;flex-wrap:wrap;color:#bbb}.detailButtons{display:flex;gap:9px;margin-top:18px}.detailButtons button{padding:12px 18px;border:0;border-radius:9px;cursor:pointer;font-weight:900}.primaryBtn{background:#fff;color:#111}.secondaryBtn{background:#2a2c32;color:#fff}
+.profileCreations{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.creationCard{background:#202228;border:1px solid #34363d;border-radius:10px;padding:12px;cursor:pointer}.creationThumb{height:80px;border-radius:8px;background:#30333a;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px}
+.marketFilters{display:flex;gap:7px;overflow:auto;margin:0 0 15px}.marketFilters button{white-space:nowrap;background:#202228;color:#fff;border:1px solid #383a42;border-radius:8px;padding:8px 12px;cursor:pointer}.marketFilters button.active{background:#fff;color:#111}
+.pendingBadge{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;background:#e53935;color:#fff;border-radius:99px;font-size:10px;margin-left:4px}.requestPending{background:#444!important;color:#ddd!important}.requestSuccess{background:#2f7d4a!important;color:#fff!important}
+@media(max-width:650px){.notificationPanel,.messagePanel{right:8px;width:calc(100vw - 16px)}.homeHero h1{font-size:23px}.miniGame{min-width:165px}.gameDetailHero{min-height:260px}}
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     LOGIN
+     ========================================================= -->
+
+<section id="loginPage">
+
+<div class="loginBackdrop" aria-hidden="true">
+ <div class="loginCard lc1">🎮<b>Brookhaven</b></div>
+ <div class="loginCard lc2">⚔️<b>Blox Fruits</b></div>
+ <div class="loginCard lc3">🏠<b>Adopt Me!</b></div>
+ <div class="loginCard lc4">🏀<b>Basketball</b></div>
+ <div class="loginCard lc5">🐷<b>PIGGY</b></div>
+ <div class="loginCard lc6">🛏️<b>BedWars</b></div>
+ <div class="loginCard lc7">👻<b>DOORS</b></div>
+ <div class="loginCard lc8">🌈<b>Dandy's World</b></div>
+ <div class="loginGlassEmoji">💎</div>
+</div>
+
+<div class="loginBox">
+
+<div class="logo">ROBLOX <span>BEST</span></div>
+
+<div id="loginForm">
+
+<h2>Giriş Yap</h2>
+
+<input id="loginUser" placeholder="Kullanıcı adı">
+<input id="loginPass" type="password" placeholder="Şifre">
+
+<button class="primary" onclick="login()">Giriş Yap</button>
+
+<div class="loginLinks">
+<span onclick="showRegister()">Hesap Oluştur</span>
+<span onclick="forgotPassword()">Şifremi Unuttum</span>
+</div>
+
+<button class="secondary" onclick="emailLogin()">
+E-posta Kodu ile Gir
+</button>
+
+</div>
+
+<div id="registerForm" class="hidden">
+
+<h2>Hesap Oluştur</h2>
+
+<input id="regUser" placeholder="Kullanıcı adı">
+<input id="regPass" type="password" placeholder="Şifre">
+<input id="regEmail" type="email" placeholder="E-posta">
+
+<div class="genderTitle">Cinsiyet</div>
+
+<div class="genderBox">
+
+<div class="genderOption"
+id="genderMale"
+onclick="selectGender('Erkek')">
+👦 Erkek
+</div>
+
+<div class="genderOption"
+id="genderFemale"
+onclick="selectGender('Kadın')">
+👧 Kadın
+</div>
+
+</div>
+
+<input type="hidden" id="regGender">
+
+<div class="captchaBox">
+
+<div class="captchaHead">
+
+<div id="captchaCheck"
+class="captchaCheck"
+onclick="toggleCaptcha()"></div>
+
+<div>Ben bir robot değilim</div>
+
+</div>
+
+<div class="captchaText">
+Güvenlik doğrulaması • Bu yalnızca best sürümüdür.
+</div>
+
+</div>
+
+<button class="primary" onclick="register()">
+Hesap Oluştur
+</button>
+
+<button class="secondary" onclick="showLogin()">
+Giriş Yap
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     APP
+     ========================================================= -->
+
+<section id="app">
+
+<nav class="sidebar">
+
+<div class="sideLogo">ROBLOX</div>
+
+<button class="sideBtn active"
+onclick="openPage('home',this)">
+<div>⌂</div>
+Ana Sayfa
+</button>
+
+<button class="sideBtn"
+onclick="openPage('avatar',this)">
+<div>◉</div>
+Avatar
+</button>
+
+<button class="sideBtn"
+onclick="openPage('more',this)">
+<div>•••</div>
+Daha Fazla
+</button>
+
+</nav>
+
+
+<main class="main">
+
+<header class="topbar">
+
+<input
+id="searchInput"
+class="search"
+placeholder="🔍 Kullanıcı ara..."
+oninput="searchGames()"><button id="searchGoBtn" onclick="openSearchScreen()">GİT</button>
+
+<div class="topRight">
+
+<button class="robuxBtn"
+onclick="openCoins()">
+
+<span style="color:#26a8df">◇</span>
+<span id="coinBalance">500</span>
+Robux
+
+</button>
+
+<div class="profileTop"
+onclick="openPage('avatar')">
+
+<div class="profileCircle">
+<div class="miniHead"></div>
+</div>
+
+<b id="topUsername">Mete</b>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================================================
+     HOME
+     ========================================================= -->
+
+<section id="home" class="page active">
+
+
+<div class="homeHero">
+ <h1>👋 Hoş geldin <span id="homeWelcomeName">Mete</span>!</h1>
+ <p>Oyunlarını keşfet, arkadaşlarınla buluş ve avatarını özelleştir.</p>
+</div>
+
+<!-- ARKADAŞLAR: EN ÜSTTE -->
+<div class="discoverySection homeFriendsTop">
+ <div class="discoveryHead"><h2>👥 Arkadaşlar</h2><button onclick="openAddFriend()">Arkadaş Ekle</button></div>
+ <div class="sub">Arkadaşlarının profiline tıklayarak profilini ve oynadığı oyunu sağ tarafta görebilirsin.</div>
+<div id="homeFriendsRow" class="gameRows">
+
+<div class="gameCard"
+onclick="openAddFriend()">
+
+<div class="gameImage">＋</div>
+
+<div class="gameInfo">
+
+<b>Arkadaş Ekle</b>
+
+<div class="gameMeta">
+1.000.000+ kullanıcı
+</div>
+
+</div>
+
+</div>
+
+
+<div class="gameCard"
+onclick="openFriend(0)">
+
+<div class="gameImage">😎</div>
+
+<div class="gameInfo">
+
+<div class="gameName">
+Minato_senpai
+</div>
+
+<div class="gameMeta">
+★ 4.91 • Çevrimiçi
+</div>
+
+</div>
+
+</div>
+
+
+<div class="gameCard"
+onclick="openFriend(1)">
+
+<div class="gameImage">👩</div>
+
+<div class="gameInfo">
+
+<div class="gameName">
+Dark_Angel
+</div>
+
+<div class="gameMeta">
+★ 4.72 • Çevrimiçi
+</div>
+
+</div>
+
+</div>
+
+
+<div class="gameCard"
+onclick="openFriend(2)">
+
+<div class="gameImage">🧑</div>
+
+<div class="gameInfo">
+
+<div class="gameName">
+Flow_ViperX
+</div>
+
+<div class="gameMeta">
+★ 4.86 • Çevrimdışı
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>▶ Kaldığın Yerden Devam Et</h2><button onclick="renderContinueGames()">Tümünü Gör</button></div>
+ <div id="continueGames" class="horizontalRow"></div>
+</div>
+
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>⭐ Senin İçin Önerilenler</h2><button onclick="renderRecommendedGames()">Yenile</button></div>
+ <div id="recommendedGames" class="horizontalRow"></div>
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>🔥 Şu Anda Trend</h2></div>
+ <div id="trendingGames" class="horizontalRow"></div>
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>🆕 Yeni Oyunlar</h2></div>
+ <div id="newGames" class="horizontalRow"></div>
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>👤 Tanıyor Olabileceğin Kişiler</h2></div>
+ <div id="peopleYouMayKnow" class="horizontalRow"></div>
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>❤️ Favorilerim</h2></div>
+ <div id="favoriteGames" class="horizontalRow"></div>
+</div>
+
+<div class="discoverySection">
+ <div class="discoveryHead"><h2>🛠️ Oluşturmalarım</h2></div>
+ <div id="myCreations" class="profileCreations"></div>
+</div>
+
+<div class="sectionTitle">
+Öne Çıkan Oyunlar
+</div>
+
+<div class="sub">
+Oyunları aşağıdaki listeden açabilirsin. Üstteki arama kutusu kullanıcı aramak içindir.
+</div>
+
+<div id="gameGrid" class="gameGrid"></div>
+
+</section>
+
+
+<!-- =========================================================
+     AVATAR
+     ========================================================= -->
+
+<section id="avatar" class="page">
+
+<div class="sectionTitle">Avatar</div>
+
+<div class="sub">
+Aldığın eşyaları özelleştir bölümünden giyip çıkarabilirsin.
+</div>
+
+<div class="avatarLayout">
+
+<div>
+
+<div class="avatarPreview" id="avatarPreview">
+
+<div class="avatarStage">
+
+<div class="avatar3d" id="avatar3d">
+
+<div id="wearEars" class="wearable wEars"></div>
+<div id="wearHat" class="wearable wHat"></div>
+<div id="wearCrown" class="wearable wCrown">♛</div>
+<div id="wearGlasses" class="wearable wGlasses"><i></i></div>
+<div id="wearHeadphones" class="wearable wHeadphones"></div>
+<div id="wearWings" class="wearable wWings"></div>
+<div id="wearBackpack" class="wearable wBackpack"></div>
+<div id="wearShirt" class="wearable wShirt"></div>
+<div id="wearHoodie" class="wearable wHoodie"></div>
+<div id="wearMask" class="wearable wMask"></div>
+<div id="wearSword" class="wearable wSword">⚔️</div>
+<div id="wearFire" class="wearable wFire">🔥</div>
+<div id="wearIce" class="wearable wIce">❄️</div>
+<div id="wearLightning" class="wearable wLightning">⚡</div>
+
+<div class="aHair" id="aHair"></div>
+
+<div class="aHead">
+<div class="aEye eye1"></div>
+<div class="aEye eye2"></div>
+</div>
+
+<div class="aArm left"></div>
+<div class="aArm right"></div>
+
+<div class="aBody"></div>
+
+<div class="aLeg left"></div>
+<div class="aLeg right"></div>
+
+<div class="aShoe left"></div>
+<div class="aShoe right"></div>
+
+</div>
+
+</div>
+
+<button class="avatarCustomizeBtn" onclick="openCustomize()">✏️ Özelleştir</button>
+
+<div style="
+position:absolute;
+bottom:15px;
+color:#777;
+font-size:12px">
+↔ Karakteri sağa / sola sürükle
+</div>
+
+</div>
+
+
+<div class="customizeBox">
+
+<h2>Özelleştir</h2>
+
+<p class="sub">
+Satın aldığın eşyaları buradan giy veya çıkar.
+</p>
+
+<div id="ownedGrid" class="ownedGrid"></div>
+
+</div>
+
+</div>
+
+
+<div class="itemPanel">
+
+<h2>Avatar Eşyaları</h2>
+
+<p class="sub">
+100 best eşyası • Robux ile satın al.
+</p>
+
+<div class="marketTitle">Tavsiye Edilen</div>
+<div id="recommendGrid" class="recommendGrid"></div>
+
+<div class="marketTitle" style="margin-top:20px">Tüm Eşyalar</div>
+<div class="marketFilters" id="marketFilters">
+<button class="active" onclick="filterMarketplace('Tümü',this)">Tümü</button>
+<button onclick="filterMarketplace('Yeni',this)">Yeni</button>
+<button onclick="filterMarketplace('Popüler',this)">Popüler</button>
+<button onclick="filterMarketplace('Ücretsiz',this)">Ücretsiz</button>
+<button onclick="filterMarketplace('Şapkalar',this)">Şapkalar</button>
+<button onclick="filterMarketplace('Saçlar',this)">Saç</button>
+<button onclick="filterMarketplace('Aksesuarlar',this)">Aksesuar</button>
+</div>
+<div id="itemGrid" class="itemGrid"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     MORE
+     ========================================================= -->
+
+<section id="more" class="page">
+
+<div class="sectionTitle">Daha Fazla</div>
+
+<div class="sub">
+Her bölümün kendine özel best ekranı vardır.
+</div>
+
+<div class="moreGrid">
+
+<div class="moreCard"
+onclick="openMoreDetail('settings')">
+<div class="moreIcon">⚙️</div>
+<b>Ayarlar</b>
+<small>Hesap ve uygulama</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('create')">
+<div class="moreIcon">🛠️</div>
+<b>Oluştur</b>
+<small>Oyun oluştur</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('privacy')">
+<div class="moreIcon">🔒</div>
+<b>Gizlilik</b>
+<small>Gizlilik seçenekleri</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('messages')">
+<div class="moreIcon">💬</div>
+<b>Mesajlar</b>
+<small>Mesaj kutusu</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('inventory')">
+<div class="moreIcon">🎒</div>
+<b>Envanter</b>
+<small>Sahip olduğun eşyalar</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('connections')">
+<div class="moreIcon">👥</div>
+<b>Bağlantılar</b>
+<small>Arkadaşlar</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('marketplace')">
+<div class="moreIcon">🛒</div>
+<b>Marketplace</b>
+<small>Avatar mağazası</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('premium')">
+<div class="moreIcon">◇</div>
+<b>Premium</b>
+<small>Premium özellikleri</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('profile')">
+<div class="moreIcon">👤</div>
+<b>Profil</b>
+<small>Profil bilgileri</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('communities')">
+<div class="moreIcon">👨‍👩‍👧‍👦</div>
+<b>Topluluklar</b>
+<small>Topluluklar</small>
+</div>
+
+<div class="moreCard"
+onclick="openMoreDetail('help')">
+<div class="moreIcon">🛡️</div>
+<b>Yardım & Güvenlik</b>
+<small>Destek</small>
+</div>
+
+<div class="moreCard"
+onclick="openMega100()">
+<div class="moreIcon">💯</div>
+<b>100 Özellik Merkezi</b>
+<small>5 ekran • 100 Roblox tarzı özellik</small>
+</div>
+
+<div class="moreCard"
+onclick="logout()">
+<div class="moreIcon">🚪</div>
+<b>Çıkış Yap</b>
+<small>Hesaptan çık</small>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</section>
+
+
+<!-- =========================================================
+     ROBUX
+     ========================================================= -->
+
+<div id="coinModal" class="modal">
+
+<div class="modalBox robuxModal">
+
+<div class="robuxHeader">
+
+<button class="close"
+onclick="closeModal('coinModal')">×</button>
+
+<div class="robuxTitle">
+
+<div class="robuxIcon">R</div>
+
+Robux Satın Al
+
+</div>
+
+<div class="robuxBalance">
+
+<div>
+
+<div style="font-size:11px;color:#999">
+BAKİYEN
+</div>
+
+<b>
+<span style="color:#26a8df">◇</span>
+<span id="modalBalance">500</span>
+</b>
+
+</div>
+
+<div style="font-size:12px;color:#999">
+Best hesabı
+</div>
+
+</div>
+
+</div>
+
+
+<div class="robuxFeatured">
+ <div>
+  <span class="limitedPill">8 GÜN KALDI</span>
+  <h2>Ozymandias'ın Altın Tacı</h2>
+  <p>Sınırlı süreli avatar öğesi</p>
+ </div>
+ <div class="featuredCrown">♛</div>
+ <div class="featuredPrice">◇ 24.000</div>
+</div>
+
+<div class="packages">
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">1.000 Robux</div>
+<div class="packagePrice">ROBux Çoğalt</div>
+</div>
+</div>
+<button class="buyRbx" onclick="coinQuestion(1000)">+ 1.000 EKLE</button>
+</div>
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">2.000 Robux</div>
+<div class="packagePrice">ROBux Çoğalt</div>
+</div>
+</div>
+<button class="buyRbx" onclick="coinQuestion(2000)">+ 2.000 EKLE</button>
+</div>
+
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">40 Robux</div>
+<div class="packagePrice">₺19,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(40)">₺19,99</button>
+</div>
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">80 Robux</div>
+<div class="packagePrice">₺39,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(80)">₺39,99</button>
+</div>
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">400 Robux</div>
+<div class="packagePrice">₺99,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(400)">₺99,99</button>
+</div>
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">800 Robux</div>
+<div class="packagePrice">₺199,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(800)">₺199,99</button>
+</div>
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">1.700 Robux</div>
+<div class="packagePrice">₺399,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(1700)">₺399,99</button>
+</div>
+
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">4.500 Robux</div>
+<div class="packagePrice">₺999,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(4500)">₺999,99</button>
+</div>
+
+<div class="package">
+<div class="packageLeft">
+<div class="rbxCoin">R</div>
+<div>
+<div class="packageAmount">11.000 Robux</div>
+<div class="packagePrice">₺2.499,99</div>
+</div>
+</div>
+<button class="buyRbx"
+onclick="coinQuestion(11000)">₺2.499,99</button>
+</div>
+
+</div>
+
+<div class="robuxFaq">
+ <div><b>Robux nedir?</b><span>+</span></div>
+ <div><b>Robux'larım nerede?</b><span>+</span></div>
+ <div><b>Robux'un son kullanma tarihi var mı?</b><span>+</span></div>
+ <div><b>Hediye kartı nasıl kullanılır?</b><span>+</span></div>
+</div>
+
+<div class="robuxNote">
+Bu sayfa yalnızca HTML best sürümüdür. Gerçek ödeme yapılmaz.
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================================================
+     ARKADAŞ EKLE
+     ========================================================= -->
+
+<div id="addFriendModal" class="modal">
+
+<div class="modalBox">
+
+<button class="close"
+onclick="closeModal('addFriendModal')">×</button>
+
+<h2>Arkadaş Ekle</h2>
+
+<p class="sub">
+Best kullanıcıları arasından ara.
+</p>
+
+<input
+id="friendSearch"
+class="search"
+style="width:100%;margin:10px 0 15px"
+placeholder="Kullanıcı adı ara..."
+oninput="renderRandomFriends">
+
+<div id="randomFriends"
+class="gameGrid"></div>
+
+</div>
+</div>
+
+
+<!-- =========================================================
+     ARKADAŞ SAĞ PANELİ
+     ========================================================= -->
+
+<div id="friendSideOverlay"
+class="friendSideOverlay"
+onclick="closeFriendSide()">
+</div>
+
+<aside id="friendSidePanel"
+class="friendSidePanel">
+
+<div class="friendSideHeader">
+
+<h2>Arkadaş Profili</h2>
+
+<button class="friendSideClose"
+onclick="closeFriendSide()">
+×
+</button>
+
+</div>
+
+<div id="friendSideContent"></div>
+
+</aside>
+
+
+<!-- =========================================================
+     TAM EKRAN OYUN
+     ========================================================= -->
+
+<section id="fullGame"
+class="fullGame">
+
+<header class="fullGameTop">
+
+<div class="fullGameTitle">
+
+<div id="fullGameIcon"
+class="fullGameIcon">
+🎮
+</div>
+
+<div class="fullGameTitleText">
+
+<b id="fullGameName">
+Oyun
+</b>
+
+<span>
+ROBLOX BEST • Oyun sayfası
+</span>
+
+</div>
+
+</div>
+
+<button class="fullGameClose"
+onclick="closeFullGame()">
+×
+</button>
+
+</header>
+
+
+<div class="fullGameBody">
+
+<div id="fullGameHero"
+class="fullGameHero">
+
+<div class="fullGameHeroContent">
+
+<h1 id="fullHeroName">
+Oyun
+</h1>
+
+<p id="fullHeroDescription">
+Oyun açıklaması
+</p>
+
+</div>
+
+</div>
+
+
+<div class="gameInfoBar">
+
+<div class="gameInfoBox">
+<small>PUAN</small>
+<b id="fullRating">★ 4.90</b>
+</div>
+
+<div class="gameInfoBox">
+<small>OYUNCULAR</small>
+<b id="fullPlayers">0</b>
+</div>
+
+<div class="gameInfoBox">
+<small>ZİYARET</small>
+<b id="fullVisits">0</b>
+</div>
+
+<div class="gameInfoBox">
+<small>FAVORİ</small>
+<b>♡</b>
+</div>
+
+<div class="gameInfoBox">
+<small>ROZET</small>
+<b id="fullBadgeCount">4</b>
+</div>
+
+</div>
+
+
+<div class="fullGameColumns">
+
+<div class="fullGameCard">
+<h3>Oyuna Katıl</h3>
+<div class="playArea">
+<div style="font-size:45px">🎮</div>
+<button class="playButton" onclick="tryPlayGame()">▶ OYNA</button>
+<div class="gameLocked">Oyun sayfası demo olarak çalışır; gerçek Roblox sunucusuna bağlanmaz.</div>
+</div>
+
+<div class="gameActionRow">
+<button onclick="toggleSelectedFavorite()" id="fullFavoriteBtn">♡ Favoriye Ekle</button>
+<button onclick="shareSelectedGame()">↗ Paylaş</button>
+</div>
+
+<div class="detailBox">
+<b>👤 Oluşturan</b>
+<p id="fullCreator" class="gameCreator">-</p>
+</div>
+
+<div class="detailBox">
+<b>🏷️ Tür</b>
+<p id="fullGenre" class="description">-</p>
+</div>
+</div>
+
+<div class="fullGameCard">
+<h3>Oyun Bilgileri</h3>
+<div class="detailBox"><b>🎮 Çok Oyunculu</b><p id="fullGameInfo" class="description">Arkadaşlarınla birlikte oynayabileceğin oyun.</p></div>
+<div class="detailBox"><b>🏆 Rozetler</b><div id="fullBadges" class="badges"></div></div>
+<div class="detailBox"><b>⭐ Değerlendirme</b><p class="description">Oyuncu puanı: <span id="fullRating2"></span></p></div>
+</div>
+
+</div>
+
+<div class="gameDetailExtra">
+<div class="gameDetailSection">
+<h3>🛍️ Oyun İçindeki Eşyalar / Game Pass'ler</h3>
+<div id="fullItems" class="storeGrid"></div>
+</div>
+<div class="gameDetailSection">
+<h3>🏅 Başarılar ve Rozetler</h3>
+<div id="fullBadgeGrid" class="badgeGrid"></div>
+</div>
+<div class="gameDetailSection">
+<h3>🖥️ Sunucular</h3>
+<div id="fullServers" class="serverList"></div>
+</div>
+<div class="gameDetailSection">
+<h3>📌 Oyun Özeti</h3>
+<p id="fullLongDescription" class="description"></p>
+</div>
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     MORE MODAL
+     ========================================================= -->
+
+<div id="moreModal" class="modal">
+
+<div class="modalBox">
+
+<button class="close"
+onclick="closeModal('moreModal')">
+×
+</button>
+
+<div id="moreDetail"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ACCOUNT
+   ========================================================= */
+
+let account=JSON.parse(
+ localStorage.getItem("robloxBestAccount")||"null"
+);
+
+if(account){
+
+ if(typeof account.robux!=="number")
+ account.robux=500;
+
+ if(!Array.isArray(account.inventory))
+ account.inventory=[];
+
+ if(!Array.isArray(account.worn))
+ account.worn=[];
+
+ if(!account.gender)
+ account.gender="Belirtilmedi";
+
+}
+
+let selectedGender="";
+let captchaVerified=false;
+
+
+function saveAccount(){
+
+ localStorage.setItem(
+  "robloxBestAccount",
+  JSON.stringify(account)
+ );
+
+}
+
+
+/* =========================================================
+   REGISTER
+   ========================================================= */
+
+function selectGender(gender){
+
+ selectedGender=gender;
+
+ document.getElementById("regGender").value=gender;
+
+ document.getElementById("genderMale")
+ .classList.toggle(
+  "selected",
+  gender==="Erkek"
+ );
+
+ document.getElementById("genderFemale")
+ .classList.toggle(
+  "selected",
+  gender==="Kadın"
+ );
+
+}
+
+
+function toggleCaptcha(){
+
+ captchaVerified=!captchaVerified;
+
+ let box=
+ document.getElementById("captchaCheck");
+
+ if(captchaVerified){
+
+  box.classList.add("checked");
+  box.innerHTML="✓";
+
+ }else{
+
+  box.classList.remove("checked");
+  box.innerHTML="";
+
+ }
+
+}
+
+
+function showRegister(){
+
+ document.getElementById("loginForm")
+ .classList.add("hidden");
+
+ document.getElementById("registerForm")
+ .classList.remove("hidden");
+
+}
+
+
+function showLogin(){
+
+ document.getElementById("registerForm")
+ .classList.add("hidden");
+
+ document.getElementById("loginForm")
+ .classList.remove("hidden");
+
+}
+
+
+function register(){
+
+ let user=
+ document.getElementById("regUser").value.trim();
+
+ let pass=
+ document.getElementById("regPass").value.trim();
+
+ let email=
+ document.getElementById("regEmail").value.trim();
+
+ let gender=
+ document.getElementById("regGender").value;
+
+ if(!user||!pass||!email){
+
+  alert("Lütfen bütün alanları doldur.");
+  return;
+
+ }
+
+ if(!gender){
+
+  alert("Lütfen cinsiyet seç.");
+  return;
+
+ }
+
+ if(!captchaVerified){
+
+  alert(
+   "Lütfen 'Ben bir robot değilim' doğrulamasını yap."
+  );
+
+  return;
+
+ }
+
+ account={
+  user,
+  pass,
+  email,
+  gender,
+  robux:500,
+  inventory:[],
+  worn:[]
+ };
+
+ saveAccount();
+
+ alert(
+  "Best hesabı oluşturuldu!\n\n"+
+  "Cinsiyet: "+gender
+ );
+
+ document.getElementById("loginUser").value=user;
+ document.getElementById("loginPass").value=pass;
+
+ showLogin();
+
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+function login(){
+
+ if(!account){
+
+  alert("Önce hesap oluştur.");
+  return;
+
+ }
+
+ let u=
+ document.getElementById("loginUser").value.trim();
+
+ let p=
+ document.getElementById("loginPass").value.trim();
+
+ if(u!==account.user||p!==account.pass){
+
+  alert("Kullanıcı adı veya şifre yanlış.");
+  return;
+
+ }
+
+ enterApp();
+
+}
+
+
+function enterApp(){
+
+ document.getElementById("loginPage")
+ .style.display="none";
+
+ document.getElementById("app")
+ .style.display="block";
+
+ document.getElementById("topUsername")
+ .textContent=account.user;
+
+ updateBalances();
+ renderGames();
+ renderItems();
+ renderOwned();
+ updateAvatar();
+
+}
+
+
+function logout(){
+
+ document.getElementById("app")
+ .style.display="none";
+
+ document.getElementById("loginPage")
+ .style.display="flex";
+
+ showLogin();
+
+}
+
+
+function forgotPassword(){
+
+ alert(
+  "Best şifre sıfırlama ekranı.\n"+
+  "E-posta: "+
+  (account?.email||"kayıtlı değil")
+ );
+
+}
+
+
+function emailLogin(){
+
+ let code=prompt(
+  "Best e-posta kodunu gir.\n\n"+
+  "Best kodu: 123456"
+ );
+
+ if(code==="123456"){
+
+  if(!account){
+
+   alert("Önce best hesabı oluştur.");
+   return;
+
+  }
+
+  enterApp();
+
+ }else{
+
+  alert("Kod yanlış.");
+
+ }
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function openPage(page,button){
+
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+
+ let target=
+ document.getElementById(page);
+
+ if(target)
+ target.classList.add("active");
+
+ document.querySelectorAll(".sideBtn")
+ .forEach(b=>b.classList.remove("active"));
+
+ if(button)
+ button.classList.add("active");
+
+ window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   ROBUX
+   ========================================================= */
+
+function updateBalances(){
+
+ if(!account)return;
+
+ let balance=account.robux;
+
+ let a=
+ document.getElementById("coinBalance");
+
+ let b=
+ document.getElementById("modalBalance");
+
+ if(a)
+ a.textContent=
+ balance.toLocaleString("tr-TR");
+
+ if(b)
+ b.textContent=
+ balance.toLocaleString("tr-TR");
+
+}
+
+
+function openCoins(){
+
+ updateBalances();
+
+ document.getElementById("coinModal")
+ .classList.add("show");
+
+}
+
+
+function coinQuestion(amount){
+
+ let answer=prompt(
+  "ROBLOXU KİM YAPTI?\n\nCevabı yaz:"
+ );
+
+ if(answer===null)return;
+
+ if(
+  answer.trim().toLowerCase()==="mete"
+ ){
+
+  account.robux+=amount;
+
+  saveAccount();
+
+  updateBalances();
+
+  alert(
+   "✓ Doğru cevap!\n\n"+
+   amount.toLocaleString("tr-TR")+
+   " Robux hesabına eklendi."
+  );
+
+ }else{
+
+  alert(
+   "✕ Yanlış cevap!\n\n"+
+   "Doğru cevap: mete"
+  );
+
+ }
+
+}
+
+
+/* =========================================================
+   GAMES
+   ========================================================= */
+
+const names=[
+ "Brookhaven 🏡RP",
+ "Adopt Me!",
+ "Blox Fruits",
+ "Tower of Hell",
+ "Murder Mystery 2",
+ "DOORS",
+ "Pet Simulator",
+ "BedWars",
+ "Arsenal",
+ "Jailbreak",
+ "MeepCity",
+ "Piggy",
+ "Royale High",
+ "Natural Disaster Survival",
+ "Theme Park Tycoon 2",
+ "Work at a Pizza Place",
+ "Anime Fighters",
+ "Anime Adventures",
+ "Dragon Adventures",
+ "Evade"
+];
+
+const icons=[
+ "🏡","🐶","⚔️","🗼","🔪",
+ "🚪","🐾","🛏️","🔫","🚔",
+ "🏙️","🐷","👑","🌪️","🎢",
+ "🍕","🔥","⚡","🐉","🏃"
+];
+
+const colors=[
+ "#3974b8","#e88d32","#4a2d9c","#923f90","#711f27",
+ "#263d4d","#b87432","#3d6e9d","#a93434","#304d61",
+ "#4c8b75","#803f52","#875e9b","#426a77","#4d8d4a",
+ "#a85e38","#803f9e","#3e6ca1","#4d7f4a","#555"
+];
+
+let allGames=[];
+
+
+for(let i=1;i<=100000;i++){
+
+ let x=(i-1)%names.length;
+
+ allGames.push({
+
+  id:i,
+
+  name:
+   i<=20
+   ?names[x]
+   :names[x]+" - Best #"+i,
+
+  icon:icons[x],
+
+  color:colors[x],
+
+  rating:
+   (4+(i%100)/100).toFixed(2),
+
+  players:
+   (i*137%950000)+100,
+
+  visits:
+   (i*5831%900000000)+10000,
+
+  description:
+   "Bu oyun ROBLOX best sürümündeki örnek bir oyundur. Sunucular şu anda kapalıdır.",
+
+  badges:[
+   "İlk Oyuncu",
+   "Kaşif",
+   "Best Rozeti",
+   "Usta Oyuncu"
+  ]
+
+ });
+
+}
+
+
+function renderGames(
+ list=allGames.slice(0,20)
+){
+
+ let grid=
+ document.getElementById("gameGrid");
+
+ grid.innerHTML="";
+
+ list.forEach(g=>{
+
+  let c=
+  document.createElement("div");
+
+  c.className="gameCard";
+
+  c.innerHTML=`
+
+  <div class="gameImage"
+  style="
+  background:
+  linear-gradient(135deg,
+  ${g.color},#171719)">
+  ${g.icon}
+  </div>
+
+  <div class="gameInfo">
+
+  <div class="gameName">
+  ${g.name}
+  </div>
+
+  <div class="rating">
+  ★ ${g.rating}
+  </div>
+
+  <div class="gameMeta">
+  👥 ${g.players.toLocaleString("tr-TR")}
+  oyuncu
+  </div>
+
+  <div class="gameMeta">
+  ${g.visits.toLocaleString("tr-TR")}
+  ziyaret
+  </div>
+
+  </div>
+  `;
+
+  c.onclick=()=>openGame(g);
+
+  grid.appendChild(c);
+
+ });
+
+}
+
+
+function searchGames(){
+
+ let v=document.getElementById("searchInput").value.trim().toLowerCase();
+
+ if(!v){
+  renderGames();
+  return;
+ }
+
+ /* Yazılan HER isim için rastgele best kullanıcıları üret. */
+ let users=[];
+
+ for(let i=0;i<12;i++){
+
+  let safe=v
+   .replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ_]/gi,"")
+   .slice(0,20) || "User";
+
+  let suffix=Math.floor(Math.random()*999999);
+
+  users.push({
+   name:safe+(i===0?"":("_"+suffix)),
+   avatar:["👤","😎","🧑","👩","👨","🦹","🧙","🥷"][i%8],
+   online:i%3!==0,
+   game:names[i%names.length],
+   clothes:[
+    itemTypes[i%itemTypes.length][0],
+    itemTypes[(i+3)%itemTypes.length][0],
+    itemTypes[(i+6)%itemTypes.length][0],
+    itemTypes[(i+9)%itemTypes.length][0]
+   ],
+   followers:(Math.floor(Math.random()*90000)+100).toLocaleString("tr-TR"),
+   friends:(Math.floor(Math.random()*5000)+50).toLocaleString("tr-TR"),
+   rating:(4+(Math.random()*.99)).toFixed(2),
+   badges:["🏆 Best Oyuncusu","⭐ Kaşif","🎮 Oyuncu"]
+  });
+
+ }
+
+ renderUserSearchResults(users);
+}
+
+function renderUserSearchResults(users){
+
+ let grid=document.getElementById("gameGrid");
+
+ if(!grid)return;
+
+ grid.innerHTML="";
+
+ users.forEach(u=>{
+
+  let c=document.createElement("div");
+
+  c.className="gameCard";
+
+  c.innerHTML=`
+   <div class="gameImage"
+    style="background:linear-gradient(135deg,#30343a,#171719)">
+    ${u.avatar}
+   </div>
+
+   <div class="gameInfo">
+    <div class="gameName">${u.name}</div>
+    <div class="rating">★ ${u.rating}</div>
+    <div class="gameMeta">
+     ${u.online?"🟢 Çevrimiçi":"⚫ Çevrimdışı"}
+    </div>
+    <div class="gameMeta">🎮 ${u.game}</div>
+   </div>
+  `;
+
+  c.onclick=()=>openSearchUser(u);
+  grid.appendChild(c);
+
+ });
+
+}
+
+function openSearchUser(u){
+
+ let safeName=String(u.name).replace(/'/g,"\\'");
+ let safeGame=String(u.game).replace(/'/g,"\\'");
+
+ document.getElementById("friendSideContent").innerHTML=`
+
+  <div class="friendProfile">
+
+   <div class="friendCover"></div>
+
+   <div class="friendBigAvatar">${u.avatar}</div>
+
+   <h2>${u.name}</h2>
+
+   <div class="friendStatus"
+    style="color:${u.online?"#63d36f":"#888"}">
+    ● ${u.online?"Çevrimiçi":"Çevrimdışı"}
+   </div>
+
+   <div class="friendAction">
+
+    <button onclick="alert('Arkadaşlık isteği gönderildi!')">
+     👥 Arkadaş
+    </button>
+
+    <button onclick="alert('${safeName} takip ediliyor.')">
+     ⭐ Takip Et
+    </button>
+
+   </div>
+
+   <div class="friendStats">
+    <div class="friendStat"><b>${u.friends}</b><span>Arkadaş</span></div>
+    <div class="friendStat"><b>${u.followers}</b><span>Takipçi</span></div>
+    <div class="friendStat"><b>${u.rating}</b><span>Puan</span></div>
+   </div>
+
+  </div>
+
+  <div class="friendSideSection">
+
+   <div class="friendPlaying">
+
+    <div class="friendPlayingTitle">ŞU ANDA OYNUYOR</div>
+
+    <div class="friendPlayingGame">🎮 ${u.game}</div>
+
+    <div style="color:#888;font-size:11px;margin-top:5px">
+     ${u.online?"Oyunda":"Son oynanan oyun"}
+    </div>
+
+    <button class="friendPlayingButton"
+     onclick="alert('${safeGame} best sunucusu kapalı.')">
+     ▶ Oyuna Katıl
+    </button>
+
+   </div>
+
+  </div>
+
+  <div class="friendSideSection">
+
+   <h3>👕 Giydiği Kıyafetler</h3>
+
+   <div class="clothesGrid">
+    ${u.clothes.map(x=>`
+     <div class="clothing">
+      <div class="clothingIcon">👕</div>
+      <div style="font-size:11px">${x}</div>
+     </div>
+    `).join("")}
+   </div>
+
+  </div>
+
+  <div class="friendSideSection">
+
+   <h3>🏆 Kazandığı Rozetler</h3>
+
+   <div class="badges">
+    ${u.badges.map(x=>`<div class="badge">${x}</div>`).join("")}
+   </div>
+
+  </div>
+
+  <div class="friendSideSection">
+
+   <h3>📊 Oyuncu Bilgileri</h3>
+
+   <div class="detailBox">
+
+    <div class="friendItem">
+     <span>⭐ Puan</span>
+     <b>${u.rating}</b>
+    </div>
+
+    <div class="friendItem">
+     <span>👥 Arkadaş</span>
+     <b>${u.friends}</b>
+    </div>
+
+    <div class="friendItem">
+     <span>👤 Takipçi</span>
+     <b>${u.followers}</b>
+    </div>
+
+   </div>
+
+  </div>
+ `;
+
+ document.getElementById("friendSideOverlay").classList.add("show");
+ document.getElementById("friendSidePanel").classList.add("show");
+}
+
+/* =========================================================
+   YENİ TAM EKRAN OYUN SİSTEMİ
+   ========================================================= */
+
+let selectedGame=null;
+
+
+function openGame(g){
+ selectedGame=g;
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ set('fullGameName',g.name);set('fullHeroName',g.name);set('fullHeroDescription',g.description||g.desc||'');
+ set('fullRating','★ '+(g.rating||((g.likes||90)/20).toFixed(2)));set('fullRating2','★ '+(g.rating||((g.likes||90)/20).toFixed(2)));
+ set('fullPlayers',(g.players||0).toLocaleString('tr-TR'));set('fullVisits',(g.visits||0).toLocaleString('tr-TR'));
+ set('fullBadgeCount',(g.badges||[]).length);set('fullCreator',g.creator||'ROBLOX BEST Studio');set('fullGenre',g.genre||'Deneyim');set('fullGameInfo',g.info||'Arkadaşlarınla birlikte oynayabileceğin çok oyunculu deneyim.');set('fullLongDescription',g.longDesc||g.description||g.desc||'');
+ const icon=document.getElementById('fullGameIcon');if(icon){icon.textContent=g.icon||'🎮';icon.style.background=`linear-gradient(135deg,${g.color||'#3b3f52'},#111)`}
+ const hero=document.getElementById('fullGameHero');if(hero)hero.style.background=`linear-gradient(135deg,${g.color||'#3b3f52'},#111214)`;
+ const badges=g.badges||[];
+ const fb=document.getElementById('fullBadges');if(fb)fb.innerHTML=badges.map(x=>`<div class="badge">🏅 ${x}</div>`).join('');
+ const fbg=document.getElementById('fullBadgeGrid');if(fbg)fbg.innerHTML=badges.map((x,i)=>`<div class="badgeItem"><div class="badgeIcon">${g.badgeIcons?.[i]||'🏅'}</div><div><b>${x}</b><small>${g.badgeDescriptions?.[i]||'Bu oyundaki özel rozet.'}</small></div></div>`).join('');
+ const items=document.getElementById('fullItems');if(items)items.innerHTML=(g.items||[]).map((x,i)=>`<div class="storeItem"><div class="storeIcon">${x.icon}</div><div><b>${x.name}</b><small>${x.type} • ${x.price}</small></div><button class="itemBuy ${x.owned?'owned':''}" onclick="demoBuyItem(${i})">${x.owned?'SAHİP':'SATIN AL'}</button></div>`).join('');
+ const servers=document.getElementById('fullServers');if(servers)servers.innerHTML=(g.servers||[{name:'Sunucu 1',players:12,max:20},{name:'Sunucu 2',players:8,max:20},{name:'Sunucu 3',players:19,max:20}]).map((x,i)=>`<div class="serverRow"><span>🟢 ${x.name}<br><small>${x.players}/${x.max} oyuncu</small></span><button onclick="joinDemoServer(${i})">Katıl</button></div>`).join('');
+ const fav=favoriteGameNames?.includes(g.name);const fbv=document.getElementById('fullFavoriteBtn');if(fbv)fbv.textContent=fav?'❤️ Favoriden Çıkar':'♡ Favoriye Ekle';
+ document.getElementById('fullGame').classList.add('show');document.body.style.overflow='hidden';
+}
+
+function closeFullGame(){
+
+ document.getElementById("fullGame")
+ .classList.remove("show");
+
+ document.body.style.overflow="";
+
+ selectedGame=null;
+
+}
+
+
+function tryPlayGame(){
+
+ if(!selectedGame)return;
+
+ /* OYNA -> demo oyun ekranı açılır ve yükleme uyarısı gösterilir. */
+ launchGameWorld(selectedGame.name);
+
+ const warning=document.getElementById("gameLoadingWarning");
+ if(warning){
+  warning.textContent="OYUN YÜKLENMİYOR";
+  warning.classList.add("show");
+ }
+}
+
+
+/* =========================================================
+   FRIEND SYSTEM
+   ========================================================= */
+
+const friendPrefixes=[
+ "Dark","Shadow","Pro","Real",
+ "Epic","King","Queen","Fire",
+ "Ice","Mega","Cool","Fast",
+ "Lucky","Ghost","Wolf","Dragon",
+ "Pixel","Crazy","Star","Ultra"
+];
+
+const friendSuffixes=[
+ "Player","Gamer","YT","TR","X",
+ "Master","Hero","Ninja","Fox",
+ "Wolf","Legend","Official","Pro",
+ "Boss","Cat","Dev","King",
+ "Queen","One","Play"
+];
+
+
+function randomName(){
+
+ let a=
+ friendPrefixes[
+  Math.floor(
+   Math.random()*friendPrefixes.length
+  )
+ ];
+
+ let b=
+ friendSuffixes[
+  Math.floor(
+   Math.random()*friendSuffixes.length
+  )
+ ];
+
+ let n=
+ Math.floor(Math.random()*999999);
+
+ return a+"_"+b+n;
+
+}
+
+
+function openAddFriend(){
+
+ document.getElementById("friendSearch").value="";
+
+ renderRandomFriends();
+
+ document.getElementById("addFriendModal")
+ .classList.add("show");
+
+}
+
+
+function renderRandomFriends(){
+
+ let search=
+ document.getElementById("friendSearch")
+ .value
+ .trim()
+ .toLowerCase();
+
+ let container=
+ document.getElementById("randomFriends");
+
+ let list=[];
+
+ for(let i=0;i<30;i++){
+
+  let name=randomName();
+
+  if(
+   search &&
+   !name.toLowerCase().includes(search)
+  )continue;
+
+  list.push(name);
+
+ }
+
+ if(search){
+
+  list.unshift(
+   "Player_"+search+
+   Math.floor(Math.random()*9999)
+  );
+
+ }
+
+ container.innerHTML="";
+
+ list.slice(0,30).forEach(
+ (name,i)=>{
+
+  let d=
+  document.createElement("div");
+
+  d.className="gameCard";
+
+  d.innerHTML=`
+
+  <div class="gameImage">
+  ${["👤","😎","🧑","👨","👩","🦹"][i%6]}
+  </div>
+
+  <div class="gameInfo">
+
+  <div class="gameName">
+  ${name}
+  </div>
+
+  <div class="gameMeta">
+  ● ${i%3===0
+  ?"Çevrimiçi"
+  :"Çevrimdışı"}
+  </div>
+
+  <button
+  class="primary"
+  style="padding:8px;font-size:12px"
+  onclick="sendFriendRequest('${name.replace(/'/g,"\\'")}')">
+
+  Arkadaş Ekle
+
+  </button>
+
+  </div>
+
+  `;
+
+  container.appendChild(d);
+
+ });
+
+}
+
+
+function sendFriendRequest(name){
+
+ alert(
+  "Arkadaşlık isteği gönderildi!\n\n"+
+  "Kullanıcı: "+name
+ );
+
+}
+
+
+/* =========================================================
+   ARKADAŞLAR
+   ========================================================= */
+
+const friends=[
+
+ {
+  name:"Minato_senpai",
+  avatar:"😎",
+  rating:"4.91",
+  followers:"12.8K",
+  friends:"1.240",
+  online:true,
+  game:"Blox Fruits",
+  items:[
+   ["💇","Siyah Saç"],
+   ["🧢","Mavi Şapka"],
+   ["🕶️","Güneş Gözlüğü"],
+   ["👕","Siyah Tişört"]
+  ],
+  badges:[
+   "🏆 Veteran",
+   "⚔️ Savaşçı",
+   "⭐ VIP"
+  ]
+ },
+
+ {
+  name:"Dark_Angel",
+  avatar:"👩",
+  rating:"4.72",
+  followers:"8.4K",
+  friends:"982",
+  online:true,
+  game:"Royale High",
+  items:[
+   ["🧥","Kırmızı Kapüşon"],
+   ["👑","Altın Taç"],
+   ["🪽","Kanatlar"],
+   ["🎧","Kulaklık"]
+  ],
+  badges:[
+   "👑 Kraliçe",
+   "✨ Stilist",
+   "🏅 Kaşif"
+  ]
+ },
+
+ {
+  name:"Flow_ViperX",
+  avatar:"🧑",
+  rating:"4.86",
+  followers:"22.1K",
+  friends:"2.350",
+  online:false,
+  game:"BedWars",
+  items:[
+   ["🧢","Mavi Şapka"],
+   ["⚔️","Kılıç"],
+   ["🎒","Sırt Çantası"],
+   ["😷","Maske"]
+  ],
+  badges:[
+   "⚔️ Savaşçı",
+   "🔥 Pro",
+   "🏆 Şampiyon"
+  ]
+ }
+
+];
+
+
+function openFriend(index){
+
+ let f=friends[index];
+
+ if(!f)return;
+
+ /*
+    ÖNEMLİ:
+    Artık modal yok.
+    Sağdan Roblox tarzı panel açılıyor.
+ */
+
+ document.getElementById("friendSideContent")
+ .innerHTML=`
+
+ <div class="friendProfile">
+
+  <div class="friendCover"></div>
+
+  <div class="friendBigAvatar">
+  ${f.avatar}
+  </div>
+
+  <h2>${f.name}</h2>
+
+  <div
+  class="friendStatus"
+  style="
+  color:${f.online
+  ?"#63d36f"
+  :"#888"}">
+
+  ● ${f.online
+  ?"Çevrimiçi"
+  :"Çevrimdışı"}
+
+  </div>
+
+
+  <div class="friendAction">
+
+  <button
+  onclick="alert('Arkadaşlık isteği gönderildi!')">
+  👥 Arkadaş
+  </button>
+
+  <button
+  onclick="alert('${f.name} takip ediliyor.')">
+  ⭐ Takip Et
+  </button>
+
+  </div>
+
+  <div class="friendStats">
+   <div class="friendStat"><b>${f.friends}</b><span>Arkadaş</span></div>
+   <div class="friendStat"><b>${f.followers}</b><span>Takipçi</span></div>
+   <div class="friendStat"><b>${f.rating}</b><span>Puan</span></div>
+  </div>
+
+ </div>
+
+
+ <div class="friendSideSection">
+
+ <div class="friendPlaying">
+
+  <div class="friendPlayingTitle">
+  ŞU ANDA OYNUYOR
+  </div>
+
+  <div class="friendPlayingGame">
+  🎮 ${f.game}
+  </div>
+
+  <div style="
+  color:#888;
+  font-size:11px;
+  margin-top:5px">
+  ${f.online
+   ?"Oyunda"
+   :"Son oynanan oyun"}
+  </div>
+
+  <button
+  class="friendPlayingButton"
+  onclick="alert('${f.game} best sunucusu kapalı.')">
+
+  ▶ Oyuna Katıl
+
+  </button>
+
+ </div>
+
+ </div>
+
+
+ <div class="friendSideSection">
+
+ <h3>👕 Giydiği Kıyafetler</h3>
+
+ <div class="clothesGrid">
+
+ ${f.items.map(
+  item=>`
+
+  <div class="clothing">
+
+   <div class="clothingIcon">
+   ${item[0]}
+   </div>
+
+   <div style="font-size:11px">
+   ${item[1]}
+   </div>
+
+  </div>
+
+  `
+ ).join("")}
+
+ </div>
+
+ </div>
+
+
+ <div class="friendSideSection">
+
+ <h3>🏆 Kazandığı Rozetler</h3>
+
+ <div class="badges">
+
+ ${f.badges.map(
+  x=>`<div class="badge">${x}</div>`
+ ).join("")}
+
+ </div>
+
+ </div>
+
+
+ <div class="friendSideSection">
+
+ <h3>📊 Oyuncu Bilgileri</h3>
+
+ <div class="detailBox">
+
+ <div class="friendItem">
+ <span>Puan</span>
+ <b>★ ${f.rating}</b>
+ </div>
+
+ <div class="friendItem">
+ <span>Takipçi</span>
+ <b>${f.followers}</b>
+ </div>
+
+ <div class="friendItem">
+ <span>Arkadaş</span>
+ <b>${f.friends}</b>
+ </div>
+
+ <div class="friendItem">
+ <span>Seviye</span>
+ <b>87</b>
+ </div>
+
+ <div class="friendItem">
+ <span>Oyun sayısı</span>
+ <b>126</b>
+ </div>
+
+ <div class="friendItem">
+ <span>Toplam süre</span>
+ <b>482 saat</b>
+ </div>
+
+ </div>
+
+ </div>
+
+ `;
+
+
+ document.getElementById("friendSideOverlay")
+ .classList.add("show");
+
+ document.getElementById("friendSidePanel")
+ .classList.add("show");
+
+}
+
+
+function closeFriendSide(){
+
+ document.getElementById("friendSideOverlay")
+ .classList.remove("show");
+
+ document.getElementById("friendSidePanel")
+ .classList.remove("show");
+
+}
+
+
+/* =========================================================
+   ITEMS
+   ========================================================= */
+
+const itemTypes=[
+
+ ["Siyah Saç","💇","hair","#181818"],
+ ["Kırmızı Kapüşon","🧥","hoodie","#d22"],
+ ["Mavi Şapka","🧢","hat","#2879d8"],
+ ["Güneş Gözlüğü","🕶️","glasses","#111"],
+ ["Kırmızı Göz","👁️","eyes","#d22"],
+ ["Beyaz Tişört","👕","shirt","#eee"],
+ ["Siyah Tişört","👕","shirt","#111"],
+ ["Mavi Tişört","👕","shirt","#2879d8"],
+ ["Kırmızı Tişört","👕","shirt","#d22"],
+ ["Altın Taç","👑","crown","#e8b52b"],
+ ["Kulaklık","🎧","headphones","#9a36d6"],
+ ["Kedi Kulakları","🐱","ears","#e66"],
+ ["Kanatlar","🪽","wings","#ddd"],
+ ["Kılıç","⚔️","sword","#bbb"],
+ ["Ateş Efekti","🔥","fire","#e55"],
+ ["Buz Efekti","❄️","ice","#65b9e8"],
+ ["Şimşek","⚡","lightning","#e5d23c"],
+ ["Maske","😷","mask","#aaa"],
+ ["Sırt Çantası","🎒","backpack","#4b83d1"]
+
+];
+
+let items=[];
+
+for(let i=1;i<=100;i++){
+
+ let t=
+ itemTypes[(i-1)%itemTypes.length];
+
+ items.push({
+
+  id:i,
+  name:t[0]+" #"+i,
+  icon:t[1],
+  type:t[2],
+  color:t[3],
+  price:
+   i%10===0
+   ?0
+   :25+(i%8)*25
+
+ });
+
+}
+
+
+function renderRecommendations(){
+ const grid=document.getElementById("recommendGrid");
+ if(!grid)return;
+ const picks=items.slice(0,6);
+ grid.innerHTML="";
+ picks.forEach(item=>{
+  const d=document.createElement("div");
+  d.className="recommendCard";
+  d.innerHTML=`
+   <div class="recommendVisual">${item.icon}</div>
+   <div class="recommendName">${item.name}</div>
+   <div class="recommendPrice">◇ ${item.price===0?"Ücretsiz":item.price+" Robux"}</div>`;
+  d.onclick=()=>buyItem(item.id);
+  grid.appendChild(d);
+ });
+}
+
+function renderItems(){
+
+ renderRecommendations();
+
+ let grid=
+ document.getElementById("itemGrid");
+
+ grid.innerHTML="";
+
+ items.forEach(item=>{
+
+  let owned=
+   account.inventory.includes(item.id);
+
+  let worn=
+   account.worn.includes(item.id);
+
+  let d=
+  document.createElement("div");
+
+  d.className="item";
+
+  d.innerHTML=`
+
+  <div class="itemVisual"
+  style="color:${item.color}">
+  ${item.icon}
+  </div>
+
+  <div style="
+  font-size:11px;
+  height:31px;
+  display:flex;
+  align-items:center;
+  justify-content:center">
+
+  ${item.name}
+
+  </div>
+
+  <div style="
+  font-size:10px;
+  color:#aaa;
+  margin:4px 0">
+
+  ${item.price===0
+   ?"ÜCRETSİZ"
+   :item.price+" Robux"}
+
+  </div>
+
+  <button
+  class="${worn?"equipped":""}"
+  onclick="buyItem(${item.id})">
+
+  ${worn
+   ?"GİYİLİ"
+   :owned
+   ?"ÖZELLEŞTİR"
+   :"SATIN AL"}
+
+  </button>
+
+  `;
+
+  grid.appendChild(d);
+
+ });
+
+}
+
+
+function buyItem(id){
+
+ let item=
+ items.find(x=>x.id===id);
+
+ if(!item)return;
+
+ if(account.inventory.includes(id)){
+
+  scrollToCustomize();
+
+  return;
+
+ }
+
+ if(account.robux<item.price){
+
+  alert("Yeterli Robux yok.");
+  return;
+
+ }
+
+ account.robux-=item.price;
+
+ account.inventory.push(id);
+
+ account.worn.push(id);
+
+ saveAccount();
+
+ updateBalances();
+ updateAvatar();
+ renderItems();
+ renderOwned();
+
+ alert(
+  item.name+
+  " satın alındı ve avatarına giydirildi."
+ );
+
+}
+
+
+function renderOwned(){
+
+ let grid=
+ document.getElementById("ownedGrid");
+
+ if(!account.inventory.length){
+
+  grid.innerHTML=`
+
+  <div style="
+  grid-column:1/-1;
+  color:#888;
+  text-align:center;
+  padding:15px">
+
+  Henüz satın aldığın eşya yok.
+
+  </div>`;
+
+  return;
+
+ }
+
+ grid.innerHTML="";
+
+ account.inventory.forEach(id=>{
+
+  let item=
+  items.find(x=>x.id===id);
+
+  if(!item)return;
+
+  let worn=
+  account.worn.includes(id);
+
+  let d=
+  document.createElement("div");
+
+  d.className="ownedItem";
+
+  d.innerHTML=`
+
+  <div>
+
+  <div style="font-size:24px">
+  ${item.icon}
+  </div>
+
+  <div style="font-size:10px">
+  ${item.name}
+  </div>
+
+  </div>
+
+  <button
+  onclick="toggleWear(${id})">
+
+  ${worn?"ÇIKAR":"GİY"}
+
+  </button>
+
+  `;
+
+  grid.appendChild(d);
+
+ });
+
+}
+
+
+function toggleWear(id){
+
+ if(account.worn.includes(id)){
+
+  account.worn=
+  account.worn.filter(x=>x!==id);
+
+ }else{
+
+  account.worn.push(id);
+
+ }
+
+ saveAccount();
+
+ updateAvatar();
+ renderItems();
+ renderOwned();
+
+}
+
+
+function scrollToCustomize(){
+
+ document.querySelector(".customizeBox")
+ .scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+function hideWear(){
+
+ document.querySelectorAll(".wearable")
+ .forEach(
+  x=>x.classList.remove("show")
+ );
+
+ document.getElementById("aHair")
+ .style.background="#181818";
+
+ document.querySelectorAll(".aEye")
+ .forEach(
+  x=>x.style.background="#111"
+ );
+
+}
+
+
+function updateAvatar(){
+
+ hideWear();
+
+ account.worn.forEach(id=>{
+
+  let item=
+  items.find(x=>x.id===id);
+
+  if(!item)return;
+
+  switch(item.type){
+
+   case"hair":
+
+    document.getElementById("aHair")
+    .style.background=item.color;
+
+   break;
+
+   case"shirt":
+
+    document.getElementById("wearShirt")
+    .style.background=item.color;
+
+    document.getElementById("wearShirt")
+    .classList.add("show");
+
+   break;
+
+   case"hoodie":
+
+    document.getElementById("wearHoodie")
+    .style.background=item.color;
+
+    document.getElementById("wearHoodie")
+    .style.borderColor=item.color;
+
+    document.getElementById("wearHoodie")
+    .classList.add("show");
+
+   break;
+
+   case"hat":
+
+    document.getElementById("wearHat")
+    .style.background=item.color;
+
+    document.getElementById("wearHat")
+    .classList.add("show");
+
+   break;
+
+   case"crown":
+
+    document.getElementById("wearCrown")
+    .style.color=item.color;
+
+    document.getElementById("wearCrown")
+    .classList.add("show");
+
+   break;
+
+   case"glasses":
+
+    document.getElementById("wearGlasses")
+    .classList.add("show");
+
+   break;
+
+   case"headphones":
+
+    document.getElementById("wearHeadphones")
+    .style.borderColor=item.color;
+
+    document.getElementById("wearHeadphones")
+    .classList.add("show");
+
+   break;
+
+   case"ears":
+
+    document.getElementById("wearEars")
+    .classList.add("show");
+
+   break;
+
+   case"wings":
+
+    document.getElementById("wearWings")
+    .classList.add("show");
+
+   break;
+
+   case"sword":
+
+    document.getElementById("wearSword")
+    .classList.add("show");
+
+   break;
+
+   case"fire":
+
+    document.getElementById("wearFire")
+    .classList.add("show");
+
+   break;
+
+   case"ice":
+
+    document.getElementById("wearIce")
+    .classList.add("show");
+
+   break;
+
+   case"lightning":
+
+    document.getElementById("wearLightning")
+    .classList.add("show");
+
+   break;
+
+   case"mask":
+
+    document.getElementById("wearMask")
+    .style.background=item.color;
+
+    document.getElementById("wearMask")
+    .classList.add("show");
+
+   break;
+
+   case"backpack":
+
+    document.getElementById("wearBackpack")
+    .style.background=item.color;
+
+    document.getElementById("wearBackpack")
+    .classList.add("show");
+
+   break;
+
+   case"eyes":
+
+    document.querySelectorAll(".aEye")
+    .forEach(
+     x=>x.style.background=item.color
+    );
+
+   break;
+
+  }
+
+ });
+
+}
+
+
+/* =========================================================
+   AVATAR ROTATION
+   ========================================================= */
+
+let dragging=false;
+let startX=0;
+let rotation=-15;
+
+const avatar=
+ document.getElementById("avatar3d");
+
+const preview=
+ document.getElementById("avatarPreview");
+
+
+preview.addEventListener(
+ "pointerdown",
+ e=>{
+
+  dragging=true;
+  startX=e.clientX;
+
+  preview.setPointerCapture(
+   e.pointerId
+  );
+
+ }
+);
+
+
+preview.addEventListener(
+ "pointermove",
+ e=>{
+
+  if(!dragging)return;
+
+  let diff=
+   e.clientX-startX;
+
+  rotation+=diff*.6;
+
+  avatar.style.transform=
+   `rotateY(${rotation}deg)`;
+
+  startX=e.clientX;
+
+ }
+);
+
+
+preview.addEventListener(
+ "pointerup",
+ ()=>dragging=false
+);
+
+preview.addEventListener(
+ "pointercancel",
+ ()=>dragging=false
+);
+
+
+/* =========================================================
+   MORE
+   ========================================================= */
+
+const moreData={
+
+ settings:{
+  icon:"⚙️",
+  title:"Ayarlar",
+  description:"Hesabını ve uygulama tercihlerini yönet.",
+  sections:[
+   ["Hesap Bilgileri","Kullanıcı adı ve e-posta."],
+   ["Şifre","Best şifresini değiştir."],
+   ["Gizlilik","Gizlilik seçenekleri."],
+   ["Bildirimler","Bildirim tercihleri."],
+   ["Dil","Uygulama dili."],
+   ["Görünüm","Tema seçenekleri."],
+   ["Depolama","Yerel best verileri."],
+   ["Hesaptan Çık","Best hesabından çık."]
+  ]
+ },
+
+ create:{
+  icon:"🛠️",
+  title:"Oluştur",
+  description:"Kendi best içeriklerini oluştur.",
+  sections:[
+   ["Yeni Oyun","Yeni best oyunu oluştur."],
+   ["Yeni Avatar","Yeni avatar eşyası oluştur."],
+   ["Projelerim","Projelerini görüntüle."]
+  ]
+ },
+
+ privacy:{
+  icon:"🔒",
+  title:"Gizlilik",
+  description:"Hesabının gizlilik seçenekleri.",
+  sections:[
+   ["Profil","Profil gizliliği."],
+   ["Mesajlar","Mesaj seçenekleri."],
+   ["Arkadaşlar","Arkadaşlık seçenekleri."],
+   ["Engellenenler","Engellenen kullanıcılar."]
+  ]
+ },
+
+ messages:{
+  icon:"💬",
+  title:"Mesajlar",
+  description:"Mesajlarını görüntüle.",
+  sections:[
+   ["Gelen Kutusu","Gelen mesajlar."],
+   ["Gönderilenler","Gönderilen mesajlar."],
+   ["Yeni Mesaj","Best mesajı oluştur."]
+  ]
+ },
+
+ inventory:{
+  icon:"🎒",
+  title:"Envanter",
+  description:"Avatar eşyaların.",
+  sections:[
+   ["Şapkalar","Şapkalar."],
+   ["Giysiler","Giysiler."],
+   ["Aksesuarlar","Aksesuarlar."],
+   ["Efektler","Efektler."]
+  ]
+ },
+
+ connections:{
+  icon:"👥",
+  title:"Bağlantılar",
+  description:"Arkadaşlarını yönet.",
+  sections:[
+   ["Arkadaşlar","Arkadaş listen."],
+   ["Arkadaş İstekleri","Gelen istekler."],
+   ["Takipçiler","Takipçiler."]
+  ]
+ },
+
+ marketplace:{
+  icon:"🛒",
+  title:"Marketplace",
+  description:"Avatar eşyalarını keşfet.",
+  sections:[
+   ["Popüler","Popüler eşyalar."],
+   ["Yeni","Yeni eşyalar."],
+   ["Kıyafetler","Kıyafetler."],
+   ["Aksesuarlar","Aksesuarlar."]
+  ]
+ },
+
+ premium:{
+  icon:"◇",
+  title:"Premium",
+  description:"Premium best özellikleri.",
+  sections:[
+   ["Premium Bilgileri","Üyelik bilgileri."],
+   ["Avantajlar","Premium avantajları."],
+   ["Özel Eşyalar","Özel best eşyaları."]
+  ]
+ },
+
+ profile:{
+  icon:"👤",
+  title:"Profil",
+  description:"Profilini yönet.",
+  sections:[
+   ["Profil Bilgileri","Profil bilgileri."],
+   ["Avatar","Avatarını görüntüle."],
+   ["Rozetler","Kazandığın rozetler."],
+   ["İstatistikler","Oyun istatistikleri."]
+  ]
+ },
+
+ communities:{
+  icon:"👨‍👩‍👧‍👦",
+  title:"Topluluklar",
+  description:"Topluluklarını yönet.",
+  sections:[
+   ["Topluluklarım","Katıldığın topluluklar."],
+   ["Keşfet","Yeni topluluklar."],
+   ["Etkinlikler","Etkinlikler."]
+  ]
+ },
+
+ help:{
+  icon:"🛡️",
+  title:"Yardım & Güvenlik",
+  description:"Yardım ve güvenlik seçenekleri.",
+  sections:[
+   ["Yardım Merkezi","Yardım konuları."],
+   ["Hesap Güvenliği","Hesap güvenliği."],
+   ["Gizlilik","Gizlilik bilgileri."],
+   ["Destek","Best destek merkezi."]
+  ]
+ }
+
+};
+
+
+function openMoreDetail(type){
+
+ let d=moreData[type];
+
+ if(!d)return;
+
+ document.getElementById("moreDetail")
+ .innerHTML=`
+
+ <div style="font-size:52px">
+ ${d.icon}
+ </div>
+
+ <h2 style="margin-top:8px">
+ ${d.title}
+ </h2>
+
+ <p class="description"
+ style="margin-top:10px">
+ ${d.description}
+ </p>
+
+ <div class="detailButtons">
+
+ ${d.sections.map(
+  (s,i)=>`
+
+  <button
+  onclick="moreSection('${type}',${i})">
+
+  <b>${s[0]}</b><br>
+
+  <span style="
+  font-size:11px;
+  color:#aaa">
+
+  ${s[1]}
+
+  </span>
+
+  </button>
+
+  `
+ ).join("")}
+
+ </div>
+
+ `;
+
+ document.getElementById("moreModal")
+ .classList.add("show");
+
+}
+
+
+function moreSection(type,index){
+
+ let d=moreData[type];
+
+ let s=d.sections[index];
+
+ let extra="";
+
+ if(
+  type==="settings" &&
+  index===7
+ ){
+
+  extra=`
+
+  <button
+  class="primary"
+  onclick="
+  logout();
+  closeModal('moreModal');
+  ">
+
+  🚪 Hesaptan Çık
+
+  </button>
+
+  `;
+
+ }else{
+
+  extra=`
+
+  <button
+  class="primary"
+  onclick="
+  alert('${s[0]} best ekranı açıldı.')
+  ">
+
+  Devam Et
+
+  </button>
+
+  `;
+
+ }
+
+ document.getElementById("moreDetail")
+ .innerHTML=`
+
+ <div style="font-size:48px">
+ ${d.icon}
+ </div>
+
+ <h2 style="margin-top:10px">
+ ${s[0]}
+ </h2>
+
+ <p class="description"
+ style="margin-top:12px">
+
+ ${s[1]}
+
+ </p>
+
+ <div class="detailBox">
+
+ <h3>${s[0]}</h3>
+
+ <p style="
+ color:#aaa;
+ line-height:1.7;
+ margin-top:8px">
+
+ Bu bölüm için hazırlanmış özel
+ best ekranıdır.
+
+ </p>
+
+ ${
+  type==="settings"&&index===0
+  ?`
+
+  <div class="friendItem">
+  <span>Kullanıcı adı</span>
+  <b>${account.user}</b>
+  </div>
+
+  <div class="friendItem">
+  <span>E-posta</span>
+  <b>${account.email}</b>
+  </div>
+
+  <div class="friendItem">
+  <span>Cinsiyet</span>
+  <b>${account.gender}</b>
+  </div>
+
+  <div class="friendItem">
+  <span>Robux</span>
+  <b>${account.robux}</b>
+  </div>
+
+  `
+  :""
+ }
+
+ ${extra}
+
+ <button
+ class="secondary"
+ onclick="openMoreDetail('${type}')">
+
+ ← Geri Dön
+
+ </button>
+
+ </div>
+
+ `;
+
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+function closeModal(id){
+
+ let el=document.getElementById(id);
+
+ if(el)
+ el.classList.remove("show");
+
+}
+
+
+document.querySelectorAll(".modal")
+.forEach(m=>{
+
+ m.addEventListener(
+  "click",
+  e=>{
+
+   if(e.target===m)
+   m.classList.remove("show");
+
+  }
+ );
+
+});
+
+
+/* =========================================================
+   ESC TUŞU
+   ========================================================= */
+
+document.addEventListener(
+ "keydown",
+ e=>{
+
+  if(e.key==="Escape"){
+
+   closeFriendSide();
+   closeFullGame();
+
+   document.querySelectorAll(".modal")
+   .forEach(
+    m=>m.classList.remove("show")
+   );
+
+  }
+
+ }
+);
+
+
+/* =========================================================
+   START
+   ========================================================= */
+
+if(account){
+
+ enterApp();
+
+}else{
+
+ document.getElementById("loginPage")
+ .style.display="flex";
+
+ document.getElementById("app")
+ .style.display="none";
+
+}
+
+</script>
+
+<div id="searchScreen">
+<div class="searchScreenTop">
+<button onclick="closeSearchScreen()">← Geri</button>
+<input id="searchScreenInput" placeholder="Kullanıcı ara..." autocomplete="off">
+<button onclick="runSeparateSearch()">ARA</button>
+</div>
+<div id="searchScreenResults"><h2>👤 Kullanıcı Arama</h2><div id="searchScreenGrid"></div></div>
+</div>
+<script id="separate-search-js">
+function openSearchScreen(){
+ const s=document.getElementById("searchScreen"), old=document.getElementById("searchInput"), input=document.getElementById("searchScreenInput");
+ if(!s)return;
+ s.classList.add("show");
+ if(input){input.value=old?old.value:"";input.focus();}
+ runSeparateSearch();
+}
+function closeSearchScreen(){
+ const s=document.getElementById("searchScreen"); if(s)s.classList.remove("show");
+}
+function runSeparateSearch(){
+ const input=document.getElementById("searchScreenInput"),grid=document.getElementById("searchScreenGrid");
+ if(!input||!grid)return;
+ const base=(input.value.trim()||"User").replace(/[^a-zA-Z0-9ğüşöçıİĞÜŞÖÇ_]/g,"").slice(0,20)||"User";
+ const icons=["👤","😎","🧑","👩","👨","🥷","🧙","🦹"];
+ const wrap=document.createElement("div");
+ wrap.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px";
+ for(let i=0;i<12;i++){
+  const u={name:base+(i?"_"+Math.floor(Math.random()*999999):""),avatar:icons[i%icons.length],online:i%3!==0,game:(typeof names!=="undefined"&&names.length)?names[i%names.length]:"Roblox Best",rating:(4+Math.random()*.99).toFixed(2)};
+  const card=document.createElement("div");
+  card.style.cssText="background:#1d1d1d;border:1px solid #333;border-radius:12px;padding:16px;cursor:pointer";
+  card.innerHTML=`<div style="font-size:45px">${u.avatar}</div><div style="font-size:18px;font-weight:800;margin-top:8px">${u.name}</div><div style="margin-top:6px;color:${u.online?"#63d36f":"#888"}">${u.online?"● Çevrimiçi":"● Çevrimdışı"}</div><div style="margin-top:8px">🎮 ${u.game}</div><div style="margin-top:5px">⭐ ${u.rating}</div>`;
+  card.onclick=()=>openSearchUser(u);
+  wrap.appendChild(card);
+ }
+ grid.innerHTML="";grid.appendChild(wrap);
+}
+document.addEventListener("keydown",e=>{
+ const s=document.getElementById("searchScreen");
+ if(s&&s.classList.contains("show")&&e.key==="Enter")runSeparateSearch();
+ if(s&&s.classList.contains("show")&&e.key==="Escape")closeSearchScreen();
+});
+</script>
+
+<div id="inventoryScreen" class="featureScreen">
+ <div class="featureTop">
+  <button onclick="closeFeature('inventoryScreen')">← Geri</button>
+  <div class="featureTitle">🎒 Gelişmiş Envanter</div>
+ </div>
+ <div class="featureBody">
+  <div class="inventoryFilters">
+   <button onclick="renderInventory('Tümü')">Tümü</button>
+   <button onclick="renderInventory('Kıyafet')">Kıyafet</button>
+   <button onclick="renderInventory('Aksesuar')">Aksesuar</button>
+   <button onclick="renderInventory('Araç')">Araç</button>
+   <button onclick="renderInventory('Nadir')">⭐ Nadir</button>
+  </div>
+  <div id="inventoryGrid" class="itemGrid"></div>
+ </div>
+</div>
+
+<div id="avatarScreen" class="featureScreen">
+ <div class="featureTop">
+  <button onclick="closeFeature('avatarScreen')">← Geri</button>
+  <div class="featureTitle">🎨 Avatar Tasarım Stüdyosu</div>
+  <button onclick="saveAvatar()">💾 Kaydet</button>
+ </div>
+ <div class="featureBody">
+  <div class="avatarLayout">
+   <div class="avatarPreview">
+    <div class="avatarCharacter">
+     <div id="avatarHead" class="avatarHead">🙂</div>
+     <div id="avatarBody" class="avatarBody">🧍</div>
+     <div id="avatarEquip" class="avatarEquip">Henüz eşya seçilmedi</div>
+    </div>
+   </div>
+   <div>
+    <div class="featureTabs" id="avatarTabs"></div>
+    <div id="avatarItems" class="itemGrid"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="photoScreen" class="featureScreen">
+ <div class="featureTop">
+  <button onclick="closeFeature('photoScreen')">← Geri</button>
+  <div class="featureTitle">📸 Fotoğraf Modu</div>
+ </div>
+ <div class="photoStage" id="photoStage">
+  <div class="photoBadge">📸 Fotoğraf Modu • Pozunu seç ve çek</div>
+  <div class="photoCharacter" id="photoCharacter">🙂<br>🧍</div>
+  <div class="photoControls">
+   <button onclick="photoPose('normal')">🙂 Normal</button>
+   <button onclick="photoPose('cool')">😎 Cool</button>
+   <button onclick="photoPose('happy')">😁 Mutlu</button>
+   <button onclick="photoPose('wave')">👋 Selam</button>
+   <button onclick="photoPose('dance')">🕺 Dans</button>
+   <button onclick="takePhoto()">📸 Fotoğraf Çek</button>
+  </div>
+ </div>
+</div>
+
+
+<script id="three-feature-js">
+const featureItems=[
+ {n:"Siyah Saç",c:"Saçlar",i:"💇",r:"Nadir"},
+ {n:"Kısa Saç",c:"Saçlar",i:"👱",r:"Yaygın"},
+ {n:"Mavi Saç",c:"Saçlar",i:"🧑‍🎤",r:"Efsanevi"},
+ {n:"Sokak Kıyafeti",c:"Kıyafetler",i:"👕",r:"Yaygın"},
+ {n:"Kraliyet Kıyafeti",c:"Kıyafetler",i:"🤴",r:"Efsanevi"},
+ {n:"Beyaz Tişört",c:"Tişörtler",i:"👕",r:"Yaygın"},
+ {n:"Neon Tişört",c:"Tişörtler",i:"🌈",r:"Nadir"},
+ {n:"Kot Pantolon",c:"Pantolonlar",i:"👖",r:"Yaygın"},
+ {n:"Spor Ayakkabı",c:"Ayakkabılar",i:"👟",r:"Yaygın"},
+ {n:"Altın Taç",c:"Şapkalar",i:"👑",r:"Efsanevi"},
+ {n:"Siyah Gözlük",c:"Gözlükler",i:"🕶️",r:"Nadir"},
+ {n:"Kırmızı Şapka",c:"Aksesuarlar",i:"🧢",r:"Yaygın"},
+ {n:"Gülen Yüz",c:"Yüzler",i:"😀",r:"Yaygın"},
+ {n:"Robot Yüz",c:"Yüzler",i:"🤖",r:"Efsanevi"},
+ {n:"Mavi Efekt",c:"Efektler",i:"✨",r:"Nadir"},
+ {n:"Spor Araba",c:"Araçlar",i:"🏎️",r:"Efsanevi"}
+];
+let equippedItems=[];
+let currentAvatarCategory="Saçlar";
+
+function openFeature(id){
+ document.querySelectorAll(".featureScreen").forEach(x=>x.classList.remove("show"));
+ const e=document.getElementById(id); if(e)e.classList.add("show");
+ if(id==="inventoryScreen")renderInventory("Tümü");
+ if(id==="avatarScreen")initAvatarStudio();
+ if(id==="photoScreen")renderPhotoCharacter();
+}
+function closeFeature(id){
+ const e=document.getElementById(id); if(e)e.classList.remove("show");
+}
+function renderInventory(filter){
+ const g=document.getElementById("inventoryGrid"); if(!g)return;
+ let list=featureItems.filter(x=>filter==="Tümü" || (filter==="Nadir"?x.r!=="Yaygın":x.c.includes(filter)));
+ g.innerHTML="";
+ list.forEach(x=>{
+  const card=document.createElement("div");
+  card.className="itemCard"+(equippedItems.some(a=>a.n===x.n)?" equipped":"");
+  card.innerHTML=`<div class="itemIcon">${x.i}</div><div class="itemName">${x.n}</div><div class="itemMeta">${x.c} • ${x.r}</div>`;
+  card.onclick=()=>toggleItem(x);
+  g.appendChild(card);
+ });
+}
+function toggleItem(item){
+ const index=equippedItems.findIndex(x=>x.n===item.n);
+ if(index>=0)equippedItems.splice(index,1); else equippedItems.push(item);
+ renderInventory("Tümü");
+ updateAvatar();
+}
+function initAvatarStudio(){
+ const tabs=document.getElementById("avatarTabs");
+ const cats=["Saçlar","Kıyafetler","Tişörtler","Pantolonlar","Ayakkabılar","Aksesuarlar","Yüzler","Şapkalar","Gözlükler","Vücut","Efektler"];
+ tabs.innerHTML="";
+ cats.forEach(c=>{
+  const b=document.createElement("button");b.className="featureTab"+(c===currentAvatarCategory?" active":"");
+  b.textContent=c;b.onclick=()=>{currentAvatarCategory=c;initAvatarStudio()};tabs.appendChild(b);
+ });
+ const items=document.getElementById("avatarItems");items.innerHTML="";
+ let list=featureItems.filter(x=>x.c===currentAvatarCategory);
+ if(currentAvatarCategory==="Vücut")list=[{n:"Normal Vücut",c:"Vücut",i:"🧍",r:"Yaygın"},{n:"Güçlü Vücut",c:"Vücut",i:"💪",r:"Nadir"},{n:"Robot Vücut",c:"Vücut",i:"🤖",r:"Efsanevi"}];
+ list.forEach(x=>{
+  const card=document.createElement("div");card.className="itemCard"+(equippedItems.some(a=>a.n===x.n)?" equipped":"");
+  card.innerHTML=`<div class="itemIcon">${x.i}</div><div class="itemName">${x.n}</div><div class="itemMeta">${x.r}</div>`;
+  card.onclick=()=>toggleAvatarItem(x);items.appendChild(card);
+ });
+ updateAvatar();
+}
+function toggleAvatarItem(item){
+ // Aynı kategoride yalnızca bir seçim; aksesuarlar birden fazla olabilir.
+ if(item.c!=="Aksesuarlar"&&item.c!=="Efektler"){
+  equippedItems=equippedItems.filter(x=>x.c!==item.c);
+ }
+ const idx=equippedItems.findIndex(x=>x.n===item.n);
+ if(idx>=0)equippedItems.splice(idx,1);else equippedItems.push(item);
+ initAvatarStudio();
+}
+function updateAvatar(){
+ const head=document.getElementById("avatarHead"),body=document.getElementById("avatarBody"),eq=document.getElementById("avatarEquip");
+ if(!head||!body)return;
+ const face=equippedItems.find(x=>x.c==="Yüzler");
+ const hair=equippedItems.find(x=>x.c==="Saçlar");
+ const clothes=equippedItems.find(x=>["Kıyafetler","Tişörtler"].includes(x.c));
+ head.textContent=face?face.i:"🙂";
+ body.textContent=clothes?clothes.i:"🧍";
+ eq.textContent=equippedItems.length?equippedItems.map(x=>x.i+" "+x.n).join(" • "):"Henüz eşya seçilmedi";
+}
+function saveAvatar(){
+ localStorage.setItem("bestAvatar",JSON.stringify(equippedItems));
+ alert("Avatar görünümün kaydedildi! 💾");
+}
+function loadAvatar(){
+ try{const x=JSON.parse(localStorage.getItem("bestAvatar"));if(Array.isArray(x))equippedItems=x}catch(e){}
+}
+function renderPhotoCharacter(){
+ const e=document.getElementById("photoCharacter");if(!e)return;
+ const face=equippedItems.find(x=>x.c==="Yüzler");
+ const clothes=equippedItems.find(x=>["Kıyafetler","Tişörtler"].includes(x.c));
+ e.innerHTML=(face?face.i:"🙂")+"<br>"+(clothes?clothes.i:"🧍");
+}
+function photoPose(p){
+ const e=document.getElementById("photoCharacter");if(!e)return;
+ const poses={normal:"🙂<br>🧍",cool:"😎<br>💪",happy:"😁<br>🙌",wave:"🙂<br>👋",dance:"😎<br>🕺"};
+ e.innerHTML=poses[p]||poses.normal;
+}
+function takePhoto(){
+ const stage=document.getElementById("photoStage");
+ if(!stage)return;
+ alert("📸 Fotoğraf çekildi! (Demo fotoğraf modu)");
+}
+loadAvatar();
+</script>
+
+
+<div id="featureQuickMenu" style="position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+<button onclick="openFeature('inventoryScreen')" style="padding:10px;border:0;border-radius:9px;cursor:pointer">🎒 Envanter</button>
+<button onclick="openFeature('avatarScreen')" style="padding:10px;border:0;border-radius:9px;cursor:pointer">🎨 Avatar</button>
+<button onclick="openFeature('photoScreen')" style="padding:10px;border:0;border-radius:9px;cursor:pointer">📸 Fotoğraf</button>
+</div>
+
+
+<script id="roblox-like-upgrade-script">
+/* ======= Roblox-like feature layer ======= */
+const demoFriends=[
+ {name:"Minato_senpai",avatar:"😎",online:true,game:"Blox Fruits"},
+ {name:"Dark_Angel",avatar:"👩",online:true,game:"Royale High"},
+ {name:"Flow_ViperX",avatar:"🧑",online:false,game:"BedWars"},
+ {name:"RED_BULL",avatar:"🧔",online:true,game:"Brookhaven"},
+ {name:"Bestgame_rivals",avatar:"🤓",online:true,game:"Murder Mystery 2"}
+];
+let sentRequests=new Set();
+let favoriteGameNames=JSON.parse(localStorage.getItem("favoriteGameNames")||"[]");
+let notificationItems=[{title:"Hoş geldin!",text:"Yeni ana sayfa özellikleri hazır.",time:"şimdi"}];
+
+function addTopbarFeatures(){
+ const tr=document.querySelector('.topRight'); if(!tr||document.getElementById('notifyBtn'))return;
+ const b=document.createElement('button');b.id='notifyBtn';b.className='robuxBtn';b.innerHTML='🔔 <span id="notifyCount" class="pendingBadge">1</span>';b.onclick=toggleNotifications;tr.insertBefore(b,tr.firstChild);
+ const m=document.createElement('button');m.id='messageBtn';m.className='robuxBtn';m.textContent='💬 Mesajlar';m.onclick=toggleMessages;tr.insertBefore(m,tr.firstChild);
+ const np=document.createElement('div');np.id='notificationPanel';np.className='notificationPanel';np.innerHTML='<div class="panelTitle">🔔 Bildirimler</div><div id="notificationList"></div>';document.body.appendChild(np);
+ const mp=document.createElement('div');mp.id='messagePanel';mp.className='messagePanel';mp.innerHTML='<div class="panelTitle">💬 Mesajlar</div><div class="notice"><b>Minato_senpai</b><small>Oyuna katılmak ister misin?</small></div><div class="notice"><b>Dark_Angel</b><small>Yeni avatarımı gördün mü?</small></div>';document.body.appendChild(mp);
+ renderNotifications();
+}
+function toggleNotifications(){document.getElementById('notificationPanel').classList.toggle('show');document.getElementById('messagePanel')?.classList.remove('show')}
+function toggleMessages(){document.getElementById('messagePanel').classList.toggle('show');document.getElementById('notificationPanel')?.classList.remove('show')}
+function renderNotifications(){const l=document.getElementById('notificationList');if(!l)return;l.innerHTML=notificationItems.map(x=>`<div class="notice"><b>${x.title}</b><small>${x.text} • ${x.time}</small></div>`).join('');}
+function pushNotification(title,text){notificationItems.unshift({title,text,time:'şimdi'});renderNotifications();const c=document.getElementById('notifyCount');if(c)c.textContent=notificationItems.length;}
+
+function gameCardMini(g, index){
+ const fav=favoriteGameNames.includes(g.name);
+ return `<div class="miniGame" onclick="openGameDetail(${index})"><div class="miniThumb">${g.icon||'🎮'}</div><div class="miniGameBody"><b>${g.name}</b><small>👥 ${(g.players||0).toLocaleString('tr-TR')} oynuyor</small><div class="gameActions"><button onclick="event.stopPropagation();toggleFavoriteGame('${g.name.replace(/'/g,"\\'")}')">${fav?'❤️':'🤍'}</button><button onclick="event.stopPropagation();openGameDetail(${index})">▶ Oyna</button></div></div></div>`;
+}
+const upgradedGames=[
+{name:'Brookhaven RP',icon:'🏡',players:182340,visits:982000000,rating:'4.89',likes:94,color:'#4d6d8f',creator:'Brookhaven Games',genre:'Town & City / Roleplay',description:'Brookhaven RP — şehirde evler, araçlar ve arkadaşlarınla rol yapma.',info:'Evini seç, araç kullan, arkadaşlarınla şehirde takıl ve kendi rolünü oluştur.',longDesc:'Brookhaven RP, şehir hayatını ve rol yapmayı merkeze alan büyük bir sosyal deneyimdir. Evler, araçlar, karakter özelleştirmeleri ve farklı mekanlarla kendi hikâyeni oluşturabilirsin.',badges:['Brookhaven Kaşifi','İlk Evim','Şehir Sakinleri','Gece Kuşu','Brookhaven Ustası'],badgeIcons:['🗺️','🏠','👥','🌙','🏆'],badgeDescriptions:['Şehrin 10 farklı bölgesini keşfet.','İlk evini seç ve yerleş.','Bir arkadaşınla aynı sunucuda vakit geçir.','Gece saatlerinde oyuna katıl.','Brookhaven görevlerini tamamla.'],items:[{icon:'🏠',name:'Premium Evler',type:'Game Pass',price:'399 R$',owned:false},{icon:'🚗',name:'Özel Araç Paketi',type:'Game Pass',price:'249 R$',owned:false},{icon:'✨',name:'VIP',type:'Game Pass',price:'199 R$',owned:false},{icon:'🛋️',name:'Lüks Mobilya Paketi',type:'Eşya',price:'99 R$',owned:false},{icon:'🚁',name:'Helikopter',type:'Araç',price:'149 R$',owned:false},{icon:'🎒',name:'Özel Aksesuar Paketi',type:'Eşya',price:'75 R$',owned:false}],servers:[{name:'Brookhaven #1842',players:18,max:20},{name:'Brookhaven #3910',players:11,max:20},{name:'Brookhaven #5277',players:20,max:20}]},
+{name:'Blox Fruits',icon:'⚔️',players:231880,visits:12800000000,rating:'4.78',likes:96,color:'#7a4d38',creator:'Gamer Robot Inc',genre:'Adventure / Fighting',description:'Meyveleri keşfet, güçlerini geliştir ve rakiplerinle savaş.',info:'Dövüş, keşif, meyveler ve seviye sistemiyle maceraya çık.',longDesc:'Denizlerde keşif yap, farklı güçler kazan ve karakterini geliştir.',badges:['İlk Meyve','Yeni Dünya','Savaşçı','Denizci'],badgeIcons:['🍎','🌊','⚔️','⛵'],items:[{icon:'🍎',name:'Meyve Depolama',type:'Game Pass',price:'400 R$'},{icon:'⚡',name:'2x Para',type:'Game Pass',price:'450 R$'},{icon:'🎟️',name:'Kalıcı Meyve',type:'Pass',price:'1.9K R$'}]},
+{name:'Adopt Me!',icon:'🐶',players:165420,visits:36000000000,rating:'4.82',likes:92,color:'#8a6680',creator:'Uplift Games',genre:'Roleplay / Pets',description:'Evini kur, evcil hayvanlarını büyüt ve arkadaşlarınla takıl.',info:'Evcil hayvanlar, evler ve sosyal oyun deneyimi.',longDesc:'Evcil hayvanlarını sahiplen, evini dekore et ve arkadaşlarınla şehirde dolaş.',badges:['İlk Evcil Hayvan','Koleksiyoncu','Ev Ustası'],badgeIcons:['🐾','🎒','🏡'],items:[{icon:'🐉',name:'Efsanevi Pet Egg',type:'Eşya',price:'750 R$'},{icon:'🏠',name:'Modern Ev',type:'Game Pass',price:'250 R$'},{icon:'🚗',name:'Özel Araç',type:'Araç',price:'100 R$'}]},
+{name:'BedWars',icon:'🛏️',players:119450,visits:9000000000,rating:'4.70',likes:90,color:'#6b4d55',creator:'Easy.gg',genre:'Battlegrounds',description:'Takımını kur, yatağını koru ve rakip takımın yatağını yok et.',info:'Takım savaşları, ekipmanlar ve stratejik oyun.',longDesc:'Kaynak topla, ekipmanını güçlendir ve takımınla rakiplerin yatağını yok et.',badges:['İlk Zafer','Takım Oyuncusu','Yatak Avcısı'],badgeIcons:['🏆','🤝','🛏️'],items:[{icon:'⚔️',name:'Battle Pass',type:'Game Pass',price:'799 R$'},{icon:'💎',name:'Kit Paketi',type:'Game Pass',price:'399 R$'}]},
+{name:'Murder Mystery 2',icon:'🕵️',players:98320,visits:14000000000,rating:'4.74',likes:91,color:'#4c5567',creator:'Nikilis',genre:'Mystery / Survival',description:'Masumları bul, katili keşfet ve hayatta kal.',info:'Katili ve şerifi bulmaya çalıştığın gizemli turlar.',longDesc:'Her turda farklı bir rol üstlen. Katil misin, şerif misin yoksa masum mu?',badges:['İlk Tur','Şerif','Hayatta Kalan'],badgeIcons:['🎮','🔫','🛡️'],items:[{icon:'🔪',name:'Özel Bıçak',type:'Eşya',price:'399 R$'},{icon:'💎',name:'Elite',type:'Game Pass',price:'499 R$'}]},
+{name:'Tower of Hell',icon:'🗼',players:77120,visits:18000000000,rating:'4.67',likes:89,color:'#514b72',creator:'YXceptional Studios',genre:'Obby',description:'Zorlu parkuru tamamla ve kulenin tepesine ulaş.',info:'Kontrol becerisi ve sabır isteyen parkur deneyimi.',longDesc:'Kontrol noktası olmadan parkuru tamamlamaya çalış.',badges:['İlk Tırmanış','Hızlı Oyuncu'],badgeIcons:['🧗','⚡'],items:[{icon:'⏱️',name:'VIP Server',type:'Game Pass',price:'200 R$'}]},
+{name:'Royale High',icon:'👑',players:68430,visits:9000000000,rating:'4.75',likes:93,color:'#765b85',creator:'Callmehbob',genre:'Roleplay / Dress Up',description:'Avatarını giydir, arkadaşlarınla keşfet ve tarzını göster.',info:'Avatar, kıyafet, sosyal alanlar ve rol yapma.',longDesc:'Tarzını oluştur, karakterini özelleştir ve sosyal alanlarda arkadaşlarınla vakit geçir.',badges:['İlk Kombin','Kraliyet','Moda Uzmanı'],badgeIcons:['👗','👑','✨'],items:[{icon:'👑',name:'Özel Taç',type:'Eşya',price:'250 R$'},{icon:'👗',name:'Moda Paketi',type:'Game Pass',price:'450 R$'}]},
+{name:'DOORS',icon:'🚪',players:55800,visits:7000000000,rating:'4.83',likes:95,color:'#3f4c5e',creator:'LSPLASH',genre:'Horror / Adventure',description:'Karanlık odaları geç, yaratıklardan kaç ve kapıyı bul.',info:'Korku, keşif ve hayatta kalma odaklı deneyim.',longDesc:'Her kapının arkasında farklı bir tehlike olabilir. Ekibini kur ve ilerle.',badges:['İlk Kapı','100. Oda','Hayatta Kalan'],badgeIcons:['🚪','💯','🛡️'],items:[{icon:'🔦',name:'Güçlü Fener',type:'Eşya',price:'100 R$'},{icon:'💡',name:'Revive',type:'Game Pass',price:'120 R$'}]}
+];
+function renderDiscoveryRow(id,list){const e=document.getElementById(id);if(!e)return;e.innerHTML=list.map((g,i)=>gameCardMini(g,i)).join('')}
+function renderContinueGames(){renderDiscoveryRow('continueGames',upgradedGames.slice(0,4))}
+function renderRecommendedGames(){renderDiscoveryRow('recommendedGames',[upgradedGames[2],upgradedGames[6],upgradedGames[0],upgradedGames[3]])}
+function renderTrendingGames(){renderDiscoveryRow('trendingGames',[upgradedGames[1],upgradedGames[0],upgradedGames[4],upgradedGames[3]])}
+function renderNewGames(){renderDiscoveryRow('newGames',[upgradedGames[5],upgradedGames[7],upgradedGames[6],upgradedGames[2]])}
+function renderFavoriteGames(){const list=upgradedGames.filter(g=>favoriteGameNames.includes(g.name));renderDiscoveryRow('favoriteGames',list.length?list:[{name:'Henüz favori yok',icon:'⭐',players:0,likes:0,desc:'Bir oyunda kalp butonuna bas.'}])}
+function renderFriendsPlaying(){const e=document.getElementById('friendsPlayingRow');if(!e)return;e.innerHTML=demoFriends.map((f,i)=>`<div class="personCard" onclick="openFriend(${i})"><div class="personAvatar">${f.avatar}</div><b>${f.name}</b><div class="${f.online?'onlineDot':'offlineDot'}">● ${f.online?'Çevrimiçi':'Çevrimdışı'}</div><small>🎮 ${f.game}</small></div>`).join('')}
+function renderPeople(){const e=document.getElementById('peopleYouMayKnow');if(!e)return;e.innerHTML=['Pixel_Master','MeteCraft','NovaPlay','DragonTR','StarGirl_22'].map((n,i)=>`<div class="personCard"><div class="personAvatar">${['🧑','😎','👩','🤖','🦹'][i]}</div><b>${n}</b><small>${20+i*17} ortak arkadaş</small><button onclick="sendFriendRequest('${n}')">👥 Arkadaş Ekle</button></div>`).join('')}
+function renderCreations(){const e=document.getElementById('myCreations');if(!e)return;e.innerHTML=[['🏡','Mete City'],['⚔️','Mete Battle'],['🏎️','Mete Racing']].map(x=>`<div class="creationCard" onclick="openGameDetail(0)"><div class="creationThumb">${x[0]}</div><b>${x[1]}</b><small style="display:block;color:#888;margin-top:4px">Oluşturman</small></div>`).join('')}
+function renderHomeFriends(){const row=document.getElementById('homeFriendsRow');if(!row)return;row.innerHTML='';const add=document.createElement('div');add.className='gameCard';add.onclick=openAddFriend;add.innerHTML='<div class="gameImage">＋</div><div class="gameInfo"><b>Arkadaş Ekle</b><div class="gameMeta">Kullanıcı ara</div></div>';row.appendChild(add);friends.forEach((f,i)=>{const d=document.createElement('div');d.className='gameCard';d.onclick=()=>openFriend(i);d.innerHTML=`<div class="gameImage">${f.avatar}</div><div class="gameInfo"><div class="gameName">${f.name}</div><div class="gameMeta">★ ${f.rating} • ${f.online?'Çevrimiçi':'Çevrimdışı'}</div></div>`;row.appendChild(d)});}
+function toggleFavoriteGame(name){const i=favoriteGameNames.indexOf(name);if(i>=0)favoriteGameNames.splice(i,1);else favoriteGameNames.push(name);localStorage.setItem('favoriteGameNames',JSON.stringify(favoriteGameNames));renderFavoriteGames();renderRecommendedGames();renderTrendingGames();renderContinueGames();pushNotification('Favoriler','"'+name+'" favorilerin güncellendi.');}
+function toggleSelectedFavorite(){if(!selectedGame)return;toggleFavoriteGame(selectedGame.name);const b=document.getElementById('fullFavoriteBtn');if(b)b.textContent=favoriteGameNames.includes(selectedGame.name)?'❤️ Favoriden Çıkar':'♡ Favoriye Ekle';}
+function shareSelectedGame(){if(!selectedGame)return;const text=selectedGame.name+' — ROBLOX BEST oyun sayfası';if(navigator.share)navigator.share({title:selectedGame.name,text});else{navigator.clipboard?.writeText(text);alert('📋 Oyun bilgisi panoya kopyalandı.');}}
+function demoBuyItem(i){if(!selectedGame)return;const item=selectedGame.items?.[i];if(!item)return;item.owned=true;openGame(selectedGame);pushNotification('Eşya',''+item.name+' satın alınmış gibi envanterine eklendi.');}
+function joinDemoServer(i){if(!selectedGame)return;const s=selectedGame.servers?.[i];alert('🎮 '+selectedGame.name+'\n'+(s?.name||'Sunucu')+' sunucusuna katılma ekranı açıldı.');}
+
+function openGameDetail(index){const g=upgradedGames[index]||upgradedGames[0];openGame(g)}
+function closeGameDetail(){document.getElementById('gameDetail')?.classList.remove('show')}
+function playDemoGame(name){closeGameDetail();const g=upgradedGames.find(x=>x.name===name);if(g)openGame(g);pushNotification('Oyun açıldı',name+' oyununa katıldın.');}
+function openFriendsFeature(){openAddFriend()}
+
+/* 5 saniye sonra arkadaş listesine ekleme */
+function sendFriendRequest(name){
+ if(sentRequests.has(name)||friends.some(f=>f.name===name)){alert(name+' zaten arkadaşlarında veya istek gönderilmiş.');return;}
+ sentRequests.add(name);
+ const buttons=[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Arkadaş Ekle');
+ buttons.forEach(b=>{if(b.parentElement?.innerText?.includes(name)){b.disabled=true;b.classList.add('requestPending');b.textContent='✓ İstek Gönderildi';}});
+ pushNotification('Arkadaşlık isteği gönderildi',name+' kullanıcısına istek gönderdin. 5 saniye sonra arkadaşlarına eklenecek.');
+ let left=5;const timer=setInterval(()=>{left--;buttons.forEach(b=>{if(b.classList.contains('requestPending'))b.textContent='✓ '+left+' sn';});if(left<=0){clearInterval(timer);const newFriend={name,avatar:['👤','😎','🧑','👩','🤖'][Math.floor(Math.random()*5)],rating:(4.5+Math.random()*.49).toFixed(2),followers:Math.floor(100+Math.random()*9000).toLocaleString('tr-TR'),friends:Math.floor(50+Math.random()*1500).toLocaleString('tr-TR'),online:true,game:upgradedGames[Math.floor(Math.random()*upgradedGames.length)].name,items:[['👕','Yeni Kıyafet'],['🧢','Şapka'],['😎','Gözlük']],badges:['⭐ Yeni Arkadaş','🏆 Keşifçi']};friends.push(newFriend);sentRequests.delete(name);renderHomeFriends();renderFriendsPlaying();renderPeople();pushNotification('Arkadaş eklendi',name+' artık arkadaşlar listende!');alert('🎉 '+name+' arkadaşların arasına eklendi!');}},1000);
+}
+
+function filterMarketplace(cat,btn){document.querySelectorAll('#marketFilters button').forEach(x=>x.classList.remove('active'));btn?.classList.add('active');if(typeof renderItems!=='function')return; if(cat==='Tümü'){renderItems();return;} const grid=document.getElementById('itemGrid');if(!grid)return;const source=(typeof featureItems!=='undefined'?featureItems:[]);let list=source.filter(x=>x.c===cat);if(cat==='Yeni')list=source.slice(-20);if(cat==='Popüler')list=source.slice(0,20);if(cat==='Ücretsiz')list=source.filter(x=>x.price===0||x.r==='Ücretsiz');grid.innerHTML=list.map(x=>`<div class="itemCard"><div class="itemIcon">${x.i}</div><div class="itemName">${x.n}</div><div class="itemMeta">${x.r||'Popüler'}</div></div>`).join('')||'<div style="color:#888">Bu kategoride eşya bulunamadı.</div>'}
+
+function initUpgrade(){
+ addTopbarFeatures();
+ const name=account?.user||document.getElementById('topUsername')?.textContent||'Mete';const w=document.getElementById('homeWelcomeName');if(w)w.textContent=name;
+ renderHomeFriends();renderContinueGames();renderRecommendedGames();renderTrendingGames();renderNewGames();renderFavoriteGames();renderFriendsPlaying();renderPeople();renderCreations();
+}
+window.addEventListener('load',()=>setTimeout(initUpgrade,50));
+</script>
+
+
+
+<style id="mega100-style">
+#mega100{position:fixed;inset:0;background:#101114;color:#fff;z-index:3000;display:none;overflow:auto}
+#mega100.show{display:block}
+.megaTop{position:sticky;top:0;z-index:4;background:#17181bee;backdrop-filter:blur(14px);border-bottom:1px solid #303136;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.megaTop button,.megaTab,.megaAction{border:1px solid #3a3b40;background:#24262a;color:#fff;border-radius:8px;padding:10px 13px;cursor:pointer}
+.megaTop h1{font-size:20px;margin-right:auto}
+.megaTabs{display:flex;gap:8px;overflow:auto;padding:14px 18px 4px;position:sticky;top:61px;background:#101114;z-index:3}
+.megaTab.active{background:#fff;color:#111}
+.megaSection{padding:16px 18px 30px;max-width:1300px;margin:auto}
+.megaSection h2{font-size:20px;margin:10px 0 5px}.megaSub{color:#999;font-size:12px;margin-bottom:14px}
+.megaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.megaCard{background:#1d1f23;border:1px solid #303238;border-radius:11px;padding:15px;min-height:118px;transition:.15s;cursor:pointer}
+.megaCard:hover{transform:translateY(-2px);border-color:#666;background:#24262a}.megaCard.active{border-color:#fff;box-shadow:0 0 0 1px #fff2 inset}
+.megaNum{font-size:11px;color:#777}.megaIcon{font-size:25px;margin:5px 0}.megaCard b{display:block;font-size:14px}.megaCard small{display:block;color:#999;margin-top:6px;line-height:1.35}.megaState{display:inline-block;margin-top:9px;font-size:10px;padding:4px 7px;border-radius:5px;background:#303238;color:#aaa}.megaCard.active .megaState{background:#fff;color:#111}
+.megaNotice{background:#1d1f23;border:1px solid #303238;border-radius:10px;padding:12px;margin:12px 18px;color:#bbb;font-size:12px}
+@media(max-width:700px){.megaGrid{grid-template-columns:1fr}.megaTabs{top:57px}.megaTop h1{font-size:16px}}
+</style>
+
+<div id="mega100">
+ <div class="megaTop"><button onclick="closeMega100()">← Kapat</button><h1>🎮 100 Roblox Tarzı Özellik</h1><button onclick="megaReset()">Sıfırla</button></div>
+ <div class="megaNotice">Bu bölümdeki 100 özellik projeye eklendi. Kartlara dokunarak best özelliklerini açıp kapatabilirsin. Mevcut giriş, ana sayfa, avatar, profil/arkadaş ve mağaza sistemleriyle birlikte çalışır.</div>
+ <div class="megaTabs" id="megaTabs"></div>
+ <div id="megaSections"></div>
+</div>
+
+<script id="mega100-js">
+const megaData={
+"Giriş Ekranı":[
+["🌌","Hareketli arka plan","Girişte oyun kartları hareket eder."],["✨","Parçacık efekti","Arka planda hafif ışık parçacıkları."],["👤","Kullanıcı adı","Kullanıcı adıyla giriş alanı."],["🔑","Şifre alanı","Güvenli şifre giriş alanı."],["👁️","Şifre göster/gizle","Şifreyi tek dokunuşla görünür yap."],["🔵","Giriş animasyonu","Giriş butonunda basma efekti."],["⚡","Hızlı giriş","Son kullanılan hesabı hızlı aç."],["📝","Hesap oluştur","Kayıt ekranına hızlı geçiş."],["❓","Şifremi unuttum","Şifre kurtarma ekranı."],["🌐","Dil seçimi","Türkçe ve İngilizce görünüm seçimi."],["🎮","Misafir keşfi","Hesap açmadan arayüzü keşfet."],["📢","Sistem duyuruları","Giriş ekranında duyuru alanı."],["🛡️","Güvenlik göstergesi","Güvenli best hesabı bildirimi."],["💫","Buton parlaması","Butonlarda hover/parlama efekti."],["🎵","Açılış müziği","İsteğe bağlı açılış sesi."],["📱","Mobil uyum","Telefon ve tablette responsive görünüm."],["🌙","Tema seçimi","Koyu/açık tema tercihi."],["🔄","Beni hatırla","Best hesabını cihazda hatırla."],["🟢","Sunucu durumu","Sunucu durumunu göster."],["🎬","Yumuşak geçiş","Girişten uygulamaya animasyonlu geçiş."]],
+"Ana Sayfa":[
+["🎯","Senin İçin Önerilenler","Kişiselleştirilmiş oyun satırı."],["🔥","Trend Oyunlar","Popüler oyunları öne çıkar."],["🆕","Yeni Oyunlar","Yeni eklenen oyunları göster."],["▶️","Kaldığın Yerden Devam Et","Son oynanan oyunlara hızlı dönüş."],["❤️","Favorilerim","Favori oyunları ayrı satırda tut."],["👥","Arkadaşların Oynuyor","Arkadaşlarının oyunlarını göster."],["👤","Tanıyor Olabileceğin Kişiler","Rastgele kullanıcı önerileri."],["🏆","En Çok Beğenilenler","Yüksek puanlı oyunları sırala."],["👀","En Çok Oynananlar","Oyuncu sayısına göre sırala."],["⚡","Hızlı Oyna","Tek tıkla oyuna giriş."],["🎯","Türlere Göre","Macera, yarış, RP ve daha fazlası."],["🔎","Gelişmiş Arama","Oyun ve kullanıcı araması."],["🟢","Canlı Oyuncu Sayısı","Kartlarda aktif oyuncu sayısı."],["🟢","Arkadaş Çevrimiçi","Çevrimiçi arkadaş göstergesi."],["⭐","Oyun Puanı","Kartlarda yıldız puanı."],["👁️","Görüntülenme","Oyun görüntülenme sayısı."],["❤️","Tek Tık Favori","Karttan favoriye ekleme."],["📌","Daha Sonra Oyna","Oyunları listeye kaydet."],["🎁","Günlük Ödül","Günlük sürpriz ödül kutusu."],["🔔","Bildirim Merkezi","Ana sayfadan bildirimleri aç."]],
+"Avatar":[
+["🧍","3D Avatar Önizleme","Büyük avatar sahnesi."],["🔄","Avatarı Döndür","Avatarı sağa sola döndür."],["👕","Kıyafet Değiştir","Kıyafet kategorisi."],["👖","Pantolon","Pantolon seçimi."],["👟","Ayakkabı","Ayakkabı seçimi."],["🧢","Şapka","Şapka seçimi."],["😎","Yüz","Yüz seçimi."],["💇","Saç","Saç seçimi."],["🎒","Aksesuar","Aksesuar seçimi."],["🪽","Sırt Aksesuarı","Kanat ve sırt eşyaları."],["💎","Boyun Aksesuarı","Boyun aksesuarları."],["🎭","Yüz Aksesuarı","Maske ve yüz aksesuarları."],["🕺","Animasyon","Poz ve animasyon seçimi."],["💪","Vücut Tipi","Farklı vücut seçenekleri."],["🎨","Ten Rengi","Avatar görünüm rengi."],["💄","Yüz Boyası","Yüz/makyaj görünümü."],["💾","Kombin Kaydet","Avatar kombinini kaydet."],["⭐","Favori Kombinler","Favori kombinleri sakla."],["👀","Üzerimde Göster","Eşyayı avatar üzerinde dene."],["🛒","Avatar Mağazası","Marketplace'e geçiş."]],
+"Profil & Arkadaşlar":[
+["🖼️","Profil Kapağı","Büyük profil başlığı."],["🧍","Avatarı Göster","Profilde avatar görünümü."],["🟢","Çevrimiçi Durumu","Online/offline göstergesi."],["🎮","Şu Anda Oynuyor","Kullanıcının oyununu göster."],["👕","Giydiği Kıyafet","Profilde kıyafet bilgisi."],["👥","Arkadaş Sayısı","Arkadaş toplamı."],["👤","Takipçi Sayısı","Takipçi toplamı."],["⭐","Rozetler","Kullanıcı rozetleri."],["🏆","Başarımlar","Başarı kartları."],["🎮","Son Oyunlar","Son oynanan oyunlar."],["❤️","Favori Oyunlar","Favori oyunları göster."],["👥","Ortak Arkadaşlar","Ortak bağlantılar."],["➕","Arkadaş Ekle","Arkadaşlık isteği gönder."],["⏳","5 Saniyelik İstek","İstek 5 saniye sonra arkadaşlara eklenir."],["🔔","İstek Bildirimi","İstek durumunu bildir."],["💬","Mesaj Gönder","Kullanıcıya mesaj paneli."],["🎮","Oyuna Katıl","Arkadaşın oyununa geçiş."],["👀","Profil Görüntüleme","Profil açılınca görüntülenme."],["🛠️","Oluşturmaları","Kullanıcının içerikleri."],["➡️","Sağ Profil Paneli","Profil sağdan açılır."]],
+"Mağaza & Robux":[
+["🔥","Öne Çıkanlar","Özel ürünleri göster."],["🆕","Yeni Eşyalar","Yeni marketplace ürünleri."],["👕","Kıyafetler","Kıyafet kategorisi."],["🧢","Aksesuarlar","Aksesuar kategorisi."],["💇","Saçlar","Saç kategorisi."],["😎","Yüzler","Yüz kategorisi."],["🧍","Vücutlar","Vücut kategorisi."],["🕺","Animasyonlar","Animasyon kategorisi."],["💄","Makyaj/Yüz Boyası","Yüz görünümü kategorisi."],["⭐","En Popüler","Popüler ürünler."],["💰","Fiyat Sıralama","Fiyata göre filtrele."],["🔎","Eşya Arama","Ürün arama alanı."],["🎨","Renk Filtresi","Renge göre filtreleme."],["👤","Oluşturucu Bilgisi","Ürünün oluşturucusunu göster."],["👀","Eşya Detayı","Ürün detay ekranı."],["🧍","Avatar Üzerinde Dene","Ürünü avatarında dene."],["❤️","Favorilere Ekle","Ürünü favorile."],["🛍️","Sepete Ekle","Best sepetine ekle."],["💎","Robux Bakiyesi","Bakiye göstergesi."],["🎁","Günlük Ücretsiz Eşya","Günlük ücretsiz ürün alanı."]]
+};
+let megaActiveTab="Giriş Ekranı";
+function openMega100(){
+ const el=document.getElementById("mega100");if(!el)return;el.classList.add("show");renderMega100();
+}
+function closeMega100(){const el=document.getElementById("mega100");if(el)el.classList.remove("show")}
+function renderMega100(){
+ const tabs=document.getElementById("megaTabs"),sections=document.getElementById("megaSections");if(!tabs||!sections)return;
+ tabs.innerHTML="";Object.keys(megaData).forEach(k=>{const b=document.createElement("button");b.className="megaTab"+(k===megaActiveTab?" active":"");b.textContent=k;b.onclick=()=>{megaActiveTab=k;renderMega100()};tabs.appendChild(b)});
+ sections.innerHTML="";const wrap=document.createElement("section");wrap.className="megaSection";wrap.innerHTML=`<h2>${megaActiveTab}</h2><div class="megaSub">${megaData[megaActiveTab].length} özellik • Kartlara dokunarak best et.</div>`;
+ const grid=document.createElement("div");grid.className="megaGrid";
+ megaData[megaActiveTab].forEach((x,i)=>{const key="mega_"+megaActiveTab+"_"+i;const on=localStorage.getItem(key)==="1";const c=document.createElement("div");c.className="megaCard"+(on?" active":"");c.innerHTML=`<span class="megaNum">${i+1}/20</span><div class="megaIcon">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small><span class="megaState">${on?"✓ AKTİF":"BEST ET"}</span>`;c.onclick=()=>{localStorage.setItem(key,on?"0":"1");renderMega100()};grid.appendChild(c)});
+ wrap.appendChild(grid);sections.appendChild(wrap);
+}
+function megaReset(){Object.keys(localStorage).filter(k=>k.startsWith("mega_")).forEach(k=>localStorage.removeItem(k));renderMega100()}
+</script>
+
+
+<div id="customize-screen" class="fullscreen-screen" aria-hidden="true">
+  <div class="custom-topbar">
+    <button class="back-btn" onclick="closeCustomize()">←</button>
+    <h1>Özelleştir</h1>
+    <div class="currency">🪙 <span id="customCoins">1,250</span></div>
+  </div>
+  <div class="custom-layout">
+    <aside class="custom-tabs">
+      <button class="active" data-cat="character">Karakter</button>
+      <button data-cat="clothes">Kıyafet</button>
+      <button data-cat="face">Yüz</button>
+      <button data-cat="hair">Saç</button>
+      <button data-cat="accessories">Aksesuar</button>
+      <button data-cat="animations">Animasyon</button>
+    </aside>
+    <main class="custom-market">
+      <div class="ownedCustomizeBox"><div><h2>🎒 Satın Aldıklarım</h2><p>Avatarına sahip olduğun kıyafetleri buradan giy veya çıkar.</p></div><div id="customOwnedItems" class="custom-owned-items"></div></div>
+      <div class="market-head">
+        <div><h2>Avatar Mağazası</h2><p>Avatarını istediğin gibi oluştur.</p></div>
+        <input id="customSearch" placeholder="Öğe ara..." oninput="filterCustomItems()">
+      </div>
+      <div id="customItems" class="custom-items"></div>
+    </main>
+    <aside class="avatar-preview">
+      <div class="preview-stage"><div id="previewAvatar" class="big-avatar">🧍</div></div>
+      <h2>Avatarın</h2>
+      <button class="save-avatar" onclick="saveAvatar()">Değişiklikleri Kaydet</button>
+    </aside>
+  </div>
+</div>
+<script>
+const customData = {
+ character:["Klasik Karakter","Robot","Ninja","Uzaylı","Savaşçı","Neon Karakter"],
+ clothes:["Siyah Hoodie","Mavi Ceket","Kırmızı Tişört","Denim Mont","Altın Takım","Spor Forma"],
+ face:["Gülümseme","Cool","Şaşkın","Mutlu","Ciddi","Komik"],
+ hair:["Kısa Saç","Dağınık Saç","Uzun Saç","Şapkalı Saç","Neon Saç","Klasik Saç"],
+ accessories:["Güneş Gözlüğü","Kulaklık","Sırt Çantası","Taç","Kanat","Kedi Kulakları"],
+ animations:["Dans","Robot Dansı","Havalı Yürüyüş","Zıplama","Selam","Koşu"]
+};
+let customCat="character";
+function renderCustomItems(){
+ const box=document.getElementById("customItems"); if(!box)return;
+ box.innerHTML=customData[customCat].map((x,i)=>`<button class="custom-item" onclick="equipCustom('${x}')"><div class="item-icon">${["🧍","👕","😎","💇","🎧","🕺"][i%6]}</div><b>${x}</b><span>${i%3===0?"Ücretsiz":"150 🪙"}</span></button>`).join("");
+}
+function equipCustom(x){ document.getElementById("previewAvatar").textContent="🧑‍🚀"; showToast(x+" avatarına eklendi!"); }
+function filterCustomItems(){
+ const q=document.getElementById("customSearch").value.toLowerCase();
+ document.querySelectorAll(".custom-item").forEach(e=>e.style.display=e.innerText.toLowerCase().includes(q)?"":"none");
+}
+function openCustomize(){document.getElementById("customize-screen").classList.add("open");document.getElementById("customize-screen").setAttribute("aria-hidden","false");renderCustomItems();renderCustomOwned();}
+function renderCustomOwned(){const box=document.getElementById("customOwnedItems");if(!box)return;if(!account.inventory.length){box.innerHTML="<div class=\"custom-empty\">Henüz satın aldığın kıyafet veya aksesuar yok.</div>";return;}box.innerHTML=account.inventory.map(id=>{const item=items.find(x=>x.id===id);if(!item)return "";const worn=account.worn.includes(id);return `<div class="custom-owned-card ${worn?"worn":""}"><span class="custom-owned-icon">${item.icon}</span><div><b>${item.name}</b><small>${worn?"Üzerinde":"Envanterde"}</small></div><button onclick="toggleWear(${id});renderCustomOwned()">${worn?"Çıkar":"Giy"}</button></div>`}).join("");}
+function closeCustomize(){document.getElementById("customize-screen").classList.remove("open");document.getElementById("customize-screen").setAttribute("aria-hidden","true");}
+function saveAvatar(){showToast("Avatarın kaydedildi!");}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".custom-tabs button"); if(!b)return;
+ document.querySelectorAll(".custom-tabs button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+ customCat=b.dataset.cat; renderCustomItems();
+});
+</script>
+<style>
+.avatarCustomizeBtn{position:absolute;right:18px;top:18px;z-index:30;border:0;border-radius:10px;padding:11px 16px;background:#fff;color:#111;font-weight:900;box-shadow:0 8px 25px #0008;cursor:pointer}.avatarCustomizeBtn:hover{transform:translateY(-1px)}
+.ownedCustomizeBox{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin-bottom:20px}.ownedCustomizeBox h2{margin:0 0 5px;font-size:18px}.ownedCustomizeBox p{margin:0;color:#777;font-size:12px}.custom-owned-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}.custom-owned-card{display:flex;align-items:center;gap:10px;background:#f4f5f7;border:1px solid #ddd;border-radius:11px;padding:10px}.custom-owned-card.worn{outline:2px solid #111}.custom-owned-icon{font-size:32px}.custom-owned-card div{flex:1;min-width:0}.custom-owned-card b{display:block;font-size:12px}.custom-owned-card small{display:block;color:#777;margin-top:3px}.custom-owned-card button{border:0;border-radius:8px;padding:8px 10px;background:#111;color:#fff;font-weight:800;cursor:pointer}.custom-empty{color:#777;font-size:12px;padding:10px 0}
+.fullscreen-screen{position:fixed;inset:0;z-index:99999;background:#f4f5f7;color:#15171a;display:none;font-family:Arial,sans-serif}
+.fullscreen-screen.open{display:block}
+.custom-topbar{height:70px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:20px;padding:0 24px}
+.custom-topbar h1{margin:0;font-size:26px}.back-btn{border:0;background:#eee;border-radius:12px;font-size:25px;width:46px;height:46px}.currency{margin-left:auto;font-weight:700}
+.custom-layout{display:grid;grid-template-columns:190px 1fr 290px;height:calc(100vh - 70px)}
+.custom-tabs{background:#fff;border-right:1px solid #ddd;padding:18px}
+.custom-tabs button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:14px;border-radius:10px;margin-bottom:6px;font-weight:700;cursor:pointer}
+.custom-tabs button.active,.custom-tabs button:hover{background:#e8e8eb}
+.custom-market{padding:26px;overflow:auto}.market-head{display:flex;justify-content:space-between;align-items:center}.market-head h2{margin:0 0 5px}.market-head p{margin:0;color:#777}.market-head input{padding:12px 15px;border:1px solid #ccc;border-radius:10px;width:220px}
+.custom-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;margin-top:24px}
+.custom-item{border:1px solid #ddd;background:#fff;border-radius:14px;padding:14px;text-align:left;cursor:pointer}.custom-item:hover{transform:translateY(-2px);box-shadow:0 5px 18px #0001}.item-icon{height:90px;background:#f0f1f3;border-radius:10px;display:grid;place-items:center;font-size:45px;margin-bottom:10px}.custom-item b,.custom-item span{display:block}.custom-item span{color:#777;margin-top:5px}
+.avatar-preview{background:#fff;border-left:1px solid #ddd;padding:22px;text-align:center}.preview-stage{height:300px;border-radius:16px;background:#f0f1f3;display:grid;place-items:center}.big-avatar{font-size:130px}.save-avatar{border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer;background:#111;color:#fff;width:100%}
+.friends-playing{margin:14px 0}.section-title-row{display:flex;align-items:center;justify-content:space-between}.friends-playing-grid{display:flex;gap:12px;overflow:auto}.friend-game-card{min-width:240px;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}.friend-game-card span{display:block;color:#777;font-size:12px}.friend-avatar{font-size:30px}.friend-game-card button,.mini-btn{margin-left:auto;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+@media(max-width:850px){.custom-layout{grid-template-columns:70px 1fr}.custom-tabs{padding:10px}.custom-tabs button{font-size:0;text-align:center}.custom-tabs button:before{content:"●";font-size:18px}.avatar-preview{display:none}.market-head{display:block}.market-head input{width:100%;margin-top:12px}}
+</style>
+
+<div id="game-fullscreen" class="game-fullscreen">
+  <div class="game-hud">
+    <button class="game-settings-btn" onclick="openGameSettings()" title="Ayarlar">◇</button>
+    <div class="game-title" id="gameTitle">Oyun</div>
+    <div class="game-players-top">
+      <b>👥 OYUNCULAR</b>
+      <div>🏆 Mete <span>980</span></div>
+      <div>Minato_senpai <span>920</span></div>
+      <div>Dark_Angel <span>860</span></div>
+      <div>Flow_ViperX <span>790</span></div>
+    </div>
+    <div class="game-stats">⭐ <span id="gameScore">0</span> &nbsp; 🪙 <span id="gameMoney">250</span></div>
+  </div>
+
+  <div class="game-world">
+    <div class="world-sky"></div><div class="world-ground"></div>
+    <div class="game-building b1"></div><div class="game-building b2"></div><div class="game-building b3"></div>
+    <div class="game-player">🧍</div><div class="game-npc npc1">🧑</div><div class="game-npc npc2">👩</div>
+    <div class="game-object o1">💎</div><div class="game-object o2">⭐</div><div class="game-object o3">🎁</div>
+
+    <div id="gameLoadingWarning" class="game-loading-warning show">OYUN YÜKLENMİYOR</div>
+
+    <div class="game-joystick" id="gameJoystick">
+      <div class="joystick-ring"><div class="joystick-stick" id="joystickStick"></div></div>
+    </div>
+    <button class="game-jump" onclick="gameAction('jump')">↑<small>ZIPLA</small></button>
+
+    <div class="game-quest"><b>OYUNUN EN İYİSİ</b><br>🏆 Mete — 980 PUAN</div>
+  </div>
+
+  <div id="gameSettingsPanel" class="game-settings-panel">
+    <div class="game-settings-box">
+      <div class="game-settings-head">
+        <b>⚙ OYUN MENÜSÜ</b>
+        <button onclick="closeGameSettings()">×</button>
+      </div>
+
+      <div class="game-settings-tabs">
+        <button class="active" onclick="showGameMenuTab('settings',this)">AYAR</button>
+        <button onclick="showGameMenuTab('more',this)">DAHA FAZLA</button>
+        <button onclick="showGameMenuTab('how',this)">NASIL OYNANIR</button>
+      </div>
+
+      <div id="gameMenuSettings" class="game-menu-tab">
+        <h3>Oyuncular</h3>
+        <div class="game-profile-row"><span class="profile-img">👤</span><b>Mete</b><span>980 PUAN</span></div>
+        <div class="game-profile-row"><span class="profile-img">😎</span><b>Minato_senpai</b><span>920 PUAN</span></div>
+        <div class="game-profile-row"><span class="profile-img">👩</span><b>Dark_Angel</b><span>860 PUAN</span></div>
+        <div class="game-profile-row"><span class="profile-img">🧑</span><b>Flow_ViperX</b><span>790 PUAN</span></div>
+      </div>
+
+      <div id="gameMenuMore" class="game-menu-tab hidden">
+        <h3>Daha Fazla</h3>
+        <p>Ses, görünüm, kontrol ve oyuncu seçenekleri burada.</p>
+        <button onclick="alert('Ses ayarları açıldı.')">🔊 Ses Ayarları</button>
+        <button onclick="alert('Kontroller açıldı.')">🎮 Kontroller</button>
+      </div>
+
+      <div id="gameMenuHow" class="game-menu-tab hidden">
+        <h3>Nasıl Oynanır?</h3>
+        <p>Joystick ile hareket et, ZIPLA tuşuyla zıpla. Sağ üstteki oyuncu listesinden puanları gör. En yüksek puan oyun lideridir.</p>
+      </div>
+
+      <div class="game-settings-bottom">
+        <button class="leave" onclick="closeGame()">AYRIL</button>
+        <button onclick="resetGame()">SIFIRLA</button>
+        <button class="continue" onclick="closeGameSettings()">DEVAM</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function launchGameWorld(name){
+ const g=document.getElementById("game-fullscreen");
+ if(!g)return;
+ document.getElementById("gameTitle").textContent=name||"Oyun";
+ document.getElementById("gameScore").textContent="0";
+ document.getElementById("gameLoadingWarning").classList.add("show");
+ g.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeGame(){
+ const g=document.getElementById("game-fullscreen");
+ if(g){
+  g.classList.remove("open");
+  document.body.style.overflow="";
+ }
+ closeGameSettings();
+}
+
+function gameAction(a){
+ const s=document.getElementById("gameScore");
+ s.textContent=(+s.textContent||0)+(a==="jump"?10:5);
+ showToast(a==="jump"?"Zıpladın!":"Hareket ettin!");
+}
+
+function openGameSettings(){
+ document.getElementById("gameSettingsPanel")?.classList.add("show");
+}
+
+function closeGameSettings(){
+ document.getElementById("gameSettingsPanel")?.classList.remove("show");
+}
+
+function showGameMenuTab(tab,btn){
+ document.querySelectorAll(".game-menu-tab").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("gameMenu"+tab.charAt(0).toUpperCase()+tab.slice(1))?.classList.remove("hidden");
+ document.querySelectorAll(".game-settings-tabs button").forEach(x=>x.classList.remove("active"));
+ btn?.classList.add("active");
+}
+
+function resetGame(){
+ document.getElementById("gameScore").textContent="0";
+ showToast("Oyun sıfırlandı.");
+}
+
+(function setupGameJoystick(){
+ const ring=document.getElementById("gameJoystick");
+ const stick=document.getElementById("joystickStick");
+ if(!ring||!stick)return;
+ let active=false;
+ const move=(x,y)=>{
+  const r=ring.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let dx=x-cx,dy=y-cy,max=42,d=Math.hypot(dx,dy);
+  if(d>max){dx=dx/d*max;dy=dy/d*max}
+  stick.style.transform=`translate(${dx}px,${dy}px)`;
+ };
+ const end=()=>{active=false;stick.style.transform="translate(0,0)"};
+ ring.addEventListener("pointerdown",e=>{active=true;ring.setPointerCapture?.(e.pointerId);move(e.clientX,e.clientY)});
+ ring.addEventListener("pointermove",e=>{if(active)move(e.clientX,e.clientY)});
+ ring.addEventListener("pointerup",end);
+ ring.addEventListener("pointercancel",end);
+})();
+</script>
+<style>
+.game-fullscreen{display:none;position:fixed;inset:0;z-index:100000;background:#111;color:#fff;font-family:Arial,sans-serif}.game-fullscreen.open{display:block}
+.game-hud{position:absolute;z-index:5;left:0;right:0;top:0;height:64px;background:#17191ddd;display:flex;align-items:center;gap:18px;padding:0 18px}.game-hud button{background:#fff;color:#111;border:0;border-radius:9px;padding:9px 14px;font-weight:700}.game-title{font-weight:800;font-size:20px}.game-stats{margin-left:auto}
+.game-world{position:absolute;inset:64px 0 0;overflow:hidden;background:linear-gradient(#8fd7ff 0 55%,#72c44e 55%)}.world-sky{position:absolute;inset:0;background:radial-gradient(circle at 75% 18%,#fff8 0 5%,transparent 6%),radial-gradient(circle at 20% 25%,#fff8 0 7%,transparent 8%)}.world-ground{position:absolute;left:-10%;right:-10%;bottom:-15%;height:55%;background:#6fbd45;transform:rotate(-2deg)}
+.game-building{position:absolute;bottom:35%;width:170px;height:180px;background:#d6d6d6;border:6px solid #888;box-shadow:inset 0 0 0 7px #bbb}.b1{left:8%}.b2{left:42%;height:230px;background:#c7b18e}.b3{right:8%;height:150px;background:#aab7c4}.game-player{position:absolute;left:48%;bottom:27%;font-size:90px;filter:drop-shadow(0 12px 4px #0004)}.game-npc{position:absolute;bottom:25%;font-size:65px}.npc1{left:25%}.npc2{right:28%}.game-object{position:absolute;font-size:42px;animation:float 1.5s infinite alternate}.o1{left:35%;bottom:34%}.o2{left:65%;bottom:40%}.o3{right:15%;bottom:30%}@keyframes float{to{transform:translateY(-14px)}}.game-controls{position:absolute;bottom:22px;left:22px;display:flex;gap:10px}.game-controls button{width:54px;height:54px;border:0;border-radius:50%;font-size:22px;background:#ffffffdd}.game-quest{position:absolute;right:22px;top:22px;background:#17191dcc;border-radius:12px;padding:12px 16px;line-height:1.5}
+<style id="game-upgrade-style">
+.game-hud{height:72px!important;gap:12px!important;padding:0 12px!important}
+.game-settings-btn{width:46px;height:46px;border-radius:10px!important;background:#26a8df!important;color:#fff!important;font-size:25px!important;display:flex;align-items:center;justify-content:center}
+.game-players-top{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:10px;background:#111c;padding:7px 9px;border-radius:10px;white-space:nowrap}
+.game-players-top b{color:#fff}.game-players-top div{background:#252932;padding:4px 6px;border-radius:6px}.game-players-top span{color:#ffd84a;font-weight:900;margin-left:3px}
+.game-stats{margin-left:0!important}
+.game-loading-warning{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);background:#111e;border:2px solid #fff;border-radius:14px;padding:22px 30px;font-size:25px;font-weight:900;letter-spacing:1px;text-align:center;box-shadow:0 20px 60px #000b;display:none}
+.game-loading-warning.show{display:block;animation:gameWarnPulse 1.2s infinite alternate}
+@keyframes gameWarnPulse{to{transform:translate(-50%,-50%) scale(1.04);opacity:.78}}
+.game-joystick{position:absolute;left:24px;bottom:25px;z-index:15;width:112px;height:112px;touch-action:none}
+.joystick-ring{width:112px;height:112px;border-radius:50%;background:#1118;border:3px solid #fff8;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px #0007}
+.joystick-stick{width:52px;height:52px;border-radius:50%;background:#fff;color:#111;box-shadow:0 5px 15px #0008;transition:transform .05s}
+.game-jump{position:absolute;right:25px;bottom:28px;z-index:15;width:82px;height:82px;border:0;border-radius:50%;background:#fff;color:#111;font-size:30px;font-weight:900;box-shadow:0 8px 25px #0008}
+.game-jump small{display:block;font-size:9px;margin-top:-2px}
+.game-settings-panel{position:absolute;inset:0;z-index:40;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.game-settings-panel.show{display:flex}
+.game-settings-box{width:min(720px,96vw);max-height:88vh;overflow:auto;background:#1b1d22;border:1px solid #454851;border-radius:16px;box-shadow:0 25px 90px #000;padding:18px}
+.game-settings-head{display:flex;justify-content:space-between;align-items:center;font-size:20px}.game-settings-head button{border:0;background:#30333a;color:#fff;width:38px;height:38px;border-radius:8px;font-size:22px}
+.game-settings-tabs{display:flex;gap:8px;margin:15px 0;overflow:auto}.game-settings-tabs button{border:1px solid #3b3e46;background:#25282f;color:#fff;border-radius:8px;padding:10px 13px;font-weight:800;white-space:nowrap}.game-settings-tabs button.active{background:#fff;color:#111}
+.game-menu-tab{background:#14161a;border:1px solid #30333a;border-radius:10px;padding:14px}.game-menu-tab h3{margin-bottom:10px}.game-menu-tab p{color:#aaa;line-height:1.6}.game-menu-tab>button{margin:7px 5px 0 0;border:1px solid #444;background:#2b2e35;color:#fff;border-radius:8px;padding:9px 12px}
+.game-profile-row{display:flex;align-items:center;gap:10px;background:#25282e;border:1px solid #343740;border-radius:9px;padding:9px;margin-top:7px}.game-profile-row .profile-img{width:38px;height:38px;border-radius:50%;background:#30343b;display:flex;align-items:center;justify-content:center;font-size:20px}.game-profile-row span:last-child{margin-left:auto;color:#ffd84a;font-size:11px;font-weight:900}
+.game-settings-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:14px}.game-settings-bottom button{padding:13px;border:0;border-radius:8px;background:#30333a;color:#fff;font-weight:900}.game-settings-bottom .leave{background:#b83232}.game-settings-bottom .continue{background:#fff;color:#111}
+.homeFriendsTop{margin-top:18px}
+@media(max-width:700px){
+ .game-hud{height:60px!important}.game-title{font-size:14px}.game-stats{font-size:10px}.game-players-top{position:absolute;right:8px;top:62px;max-width:calc(100vw - 16px);overflow:auto}
+ .game-settings-btn{width:40px;height:40px}.game-loading-warning{font-size:20px;padding:18px 22px}
+ .game-joystick{left:16px;bottom:18px}.game-jump{right:16px;bottom:20px}
+}
+</style>
+</style>
+</body>
+</html>
